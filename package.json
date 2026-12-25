@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "python3 -m http.server 8000",
     "test": "node tests/smoke_test.mjs",
-    "test:e2e": "python3 tests/e2e_playwright.py"
+    "test:e2e": "python3 tests/e2e_playwright.py",
+    "test:solar": "python3 tests/e2e_solar_3d.py"
   },
   "license": "MIT"
 }

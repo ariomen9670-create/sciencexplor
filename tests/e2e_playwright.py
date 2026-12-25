@@ -133,23 +133,26 @@ def run():
             assert page.locator(".topic-tile:visible").count() == 10, "Reset should restore all 10 tiles"
 
             # 3. Topic page navigation, CSP margins & interactive quiz persistence
-            page.goto(f"{base_url}/topics/solar-system.html", wait_until="networkidle")
-            page.wait_for_timeout(400)
-            assert_no_overflow(page, "desktop-topic-solar-system")
+            page.goto(f"{base_url}/topics/water-cycle.html", wait_until="networkidle")
+            page.wait_for_timeout(300)
+            assert_no_overflow(page, "desktop-topic-water-cycle")
             fig_margin = page.evaluate("() => getComputedStyle(document.querySelector('.topic-hero-media')).margin")
             assert fig_margin == "0px", f"Expected figure margin 0px, got {fig_margin}"
             quiz_sub_mb = page.evaluate("() => getComputedStyle(document.querySelector('.quiz-header .section-sub')).marginBottom")
             assert quiz_sub_mb == "0px", f"Expected quiz subtitle marginBottom 0px, got {quiz_sub_mb}"
             page.screenshot(path=str(SHOT_DIR / "desktop_topic.png"))
 
-            # Answer all 3 quiz questions correctly: indices 2, 1, 2
+            # Verify Solar System 3D Quiz modal saves completion back to index.html
+            page.goto(f"{base_url}/topics/solar-system.html", wait_until="domcontentloaded")
+            page.wait_for_timeout(1200)
+            page.locator('button[data-nav="quiz"]').click()
             quiz_items = page.locator(".quiz-item")
             assert quiz_items.count() == 3
             quiz_items.nth(0).locator(".quiz-option").nth(2).click()
             assert "✓ Correct" in quiz_items.nth(0).locator(".quiz-option").nth(2).text_content()
             quiz_items.nth(1).locator(".quiz-option").nth(1).click()
             quiz_items.nth(2).locator(".quiz-option").nth(2).click()
-            score_text = page.locator("#quiz-score").text_content()
+            score_text = page.locator("#modal-body .callout-note").text_content()
             assert "3 / 3" in score_text, f"Expected 3 / 3 score, got {score_text}"
 
             # Return home and confirm completion persisted
@@ -157,7 +160,7 @@ def run():
             assert page.locator("#completed-count").text_content().strip() == "1 / 10"
             assert page.locator('.topic-tile[data-topic-id="solar-system"] .tile-complete-badge').is_visible()
 
-            # Check all remaining topic pages load cleanly without errors
+            # Check remaining static topic pages load cleanly without errors
             for slug in [
                 "water-cycle", "photosynthesis", "human-body", "atoms-elements",
                 "electricity-circuits", "gravity-motion", "volcanoes-earth",
