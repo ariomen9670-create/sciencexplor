@@ -1,0 +1,88 @@
+/* ScienceXplor — Verified Hidden Facts & Scientific Discoveries */
+
+export const HIDDEN_FACTS = Object.freeze([
+  Object.freeze({
+    id: 'fact-sun-corona',
+    category: 'Sun',
+    title: 'A 1-Million-Degree Atmosphere Over a Cooler Surface',
+    body: 'The Sun’s visible surface glows near 5,500 °C, yet its ghostly outer corona blazes above 1,000,000 °C. Magnetic waves and nanoflares studied by Parker Solar Probe and Aditya-L1 help explain how energy leaps outward.',
+    source: 'NASA / ISRO',
+  }),
+  Object.freeze({
+    id: 'fact-venus-day',
+    category: 'Planets',
+    title: 'A Venus Day Outlasts Its Entire Year',
+    body: 'Venus spins backward so slowly that one full rotation on its axis takes 243 Earth days — longer than its 224.7-day orbit around the Sun.',
+    source: 'NASA Science',
+  }),
+  Object.freeze({
+    id: 'fact-mercury-ice',
+    category: 'Planets',
+    title: 'Ice on the Planet Closest to the Sun',
+    body: 'Because Mercury has nearly zero axial tilt, deep polar craters stay permanently shielded from sunlight, preserving deposits of frozen water ice at −180 °C despite scorching daytime highs of +430 °C.',
+    source: 'NASA MESSENGER',
+  }),
+  Object.freeze({
+    id: 'fact-uranus-seasons',
+    category: 'Planets',
+    title: '42-Year Polar Summers and Nights',
+    body: 'Tipped 97.77° onto its side, Uranus rolls around the Sun like a bowling ball — plunging each pole into four decades of uninterrupted sunlight followed by four decades of darkness.',
+    source: 'NASA / Voyager 2',
+  }),
+  Object.freeze({
+    id: 'fact-saturn-hex',
+    category: 'Planets',
+    title: 'A Geometric Six-Sided Hurricane on Saturn',
+    body: 'A towering hexagonal jet stream spanning roughly 29,000 km — wider than two Earths — has persisted steadily around Saturn’s north pole since Voyager first glimpsed it in 1981.',
+    source: 'NASA Cassini',
+  }),
+  Object.freeze({
+    id: 'fact-neptune-year',
+    category: 'Planets',
+    title: 'Only One Orbit Since Discovery',
+    body: 'Discovered in 1846 through pure mathematics predicting Uranus’s orbital wobble, Neptune completed its very first full 164.8-year revolution since discovery in July 2011.',
+    source: 'NASA / JPL',
+  }),
+  Object.freeze({
+    id: 'fact-europa-ocean',
+    category: 'Moons',
+    title: 'Twice Earth’s Oceans Beneath Smooth Ice',
+    body: 'Jupiter’s moon Europa conceals a global salty subsurface ocean kept liquid by tidal flexing — holding roughly double the liquid water of every ocean on Earth combined.',
+    source: 'NASA Europa Clipper',
+  }),
+  Object.freeze({
+    id: 'fact-triton-retro',
+    category: 'Moons',
+    title: 'A Captured Moon Circling Backward',
+    body: 'Neptune’s largest moon Triton orbits opposite the planet’s rotation and shoots dark nitrogen geysers 8 km high — strong evidence it began life in the Kuiper Belt before gravitational capture.',
+    source: 'NASA Voyager 2',
+  }),
+  Object.freeze({
+    id: 'fact-enceladus-plumes',
+    category: 'Moons',
+    title: 'Tasting an Alien Ocean From Orbit',
+    body: 'Enceladus sprays icy water plumes containing salts, silica nanoparticles, and organic molecules out into space — allowing Cassini to literally fly through and sample a subsurface ocean without landing.',
+    source: 'NASA Cassini',
+  }),
+  Object.freeze({
+    id: 'fact-bennu-samples',
+    category: 'Asteroids & Comets',
+    title: 'Life’s Building Blocks Inside Asteroid Dust',
+    body: 'NASA’s OSIRIS-REx sample returned from asteroid Bennu revealed phosphates, water-bearing minerals, and organic molecules — strengthening evidence that ancient impacts seeded young Earth.',
+    source: 'NASA Science',
+  }),
+  Object.freeze({
+    id: 'fact-voyager-lightday',
+    category: 'Missions',
+    title: 'One Full Light-Day Away From Home',
+    body: 'On November 18, 2026, Voyager 1 reached 25.9 billion km (~173 AU) from Earth — meaning even a radio command traveling at the speed of light takes 24 full hours to arrive one way.',
+    source: 'NASA / JPL (Nov 2026)',
+  }),
+  Object.freeze({
+    id: 'fact-time-dilation',
+    category: 'Black Holes & Physics',
+    title: 'Gravity Literally Bends Time',
+    body: 'Near supermassive black holes like Sagittarius A* (at the Milky Way’s center), extreme spacetime curvature slows clocks dramatically relative to distant observers — a subtle version of the same relativistic effect GPS satellites correct for every single day.',
+    source: 'ESA / Event Horizon Telescope',
+  }),
+]);

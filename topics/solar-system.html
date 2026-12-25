@@ -3,183 +3,124 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' blob:; form-action 'self'; object-src 'none'; base-uri 'self';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <title>Solar System — ScienceXplor</title>
-  <meta name="description" content="A gravitationally bound system anchored by the Sun — a G-type main-sequence star holding 99.86% of the system’s total mass — surrounded by eight diverse planets, dwarf planets, moons, asteroids, and icy comets." />
-  <meta property="og:title" content="Solar System — ScienceXplor" />
-  <meta property="og:description" content="Orbits, planetary atmospheres, moons, and cosmic scale" />
-  <meta property="og:type" content="article" />
-  <meta name="theme-color" content="#070d18" />
+  <title>Interactive 3D Solar System — ScienceXplor</title>
+  <meta name="description" content="Explore the Sun, all eight planets, 19 major moons, real NASA 3D spacecraft models, planetary distances, hidden facts, and India's ISRO space achievements in an interactive Three.js planetarium." />
+  <meta name="theme-color" content="#030712" />
   <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css" />
-  <link rel="stylesheet" href="../assets/css/topic.css" />
+  <link rel="stylesheet" href="../assets/solar-system/css/solar-system.css" />
 </head>
 <body data-topic-id="solar-system">
-  <a class="skip-link" href="#main-content">Skip to main content</a>
-  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
+  <div id="loader-overlay" class="loader-overlay" role="status" aria-live="polite">
+    <div class="loader-ring" aria-hidden="true"></div>
+    <p class="loader-title">Launching 3D Solar System</p>
+    <p class="loader-sub">Loading NASA/JPL-derived planetary textures…</p>
+  </div>
 
-  <div class="page-shell">
-    <header class="topbar">
-      <div class="topbar-inner">
-        <a class="logo" href="../index.html" aria-label="ScienceXplor home">
-          <span class="logo-mark" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
-              <circle cx="16" cy="16" r="3.4" fill="#f5a623"/>
-              <ellipse cx="16" cy="16" rx="12" ry="5" stroke="#38bdf8" stroke-width="1.8" transform="rotate(-28 16 16)"/>
-              <ellipse cx="16" cy="16" rx="12" ry="5" stroke="#e2e8f0" stroke-width="1.2" stroke-opacity="0.5" transform="rotate(34 16 16)"/>
-              <circle cx="25.8" cy="10.8" r="2" fill="#67e8f9"/>
-            </svg>
-          </span>
-          <span>ScienceXplor</span>
-        </a>
+  <div id="solar-canvas" role="img" aria-label="Interactive 3D Solar System with the Sun on the left and planets arranged outward to the right"></div>
+  <div id="labels-layer"></div>
 
-        <nav class="nav" aria-label="Primary navigation">
-          <a href="../index.html#topics">All Topics</a>
-          <a href="../index.html#about">About</a>
-        </nav>
+  <header class="hud-topbar">
+    <div class="brand-group">
+      <a class="back-link" href="../index.html#topics">&larr; ScienceXplor</a>
+      <span class="brand-title">Solar System <span>3D</span></span>
+    </div>
 
-        <div class="topbar-actions">
-          <a class="btn-primary" href="../index.html#topics">&larr; Back to Catalog</a>
-          <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-              <line x1="4" y1="7" x2="20" y2="7"/>
-              <line x1="4" y1="12" x2="20" y2="12"/>
-              <line x1="4" y1="17" x2="20" y2="17"/>
-            </svg>
-          </button>
-        </div>
+    <nav class="hud-nav" aria-label="Solar System sections">
+      <button type="button" class="nav-tab is-active" data-nav="overview" aria-pressed="true">Overview</button>
+      <button type="button" class="nav-tab" data-nav="planets" aria-pressed="false">Planets</button>
+      <button type="button" class="nav-tab" data-nav="moons" aria-pressed="false">Moons</button>
+      <button type="button" class="nav-tab" data-nav="satellites" aria-pressed="false">Satellites</button>
+      <button type="button" class="nav-tab" data-nav="distances" aria-pressed="false">Distances</button>
+      <button type="button" class="nav-tab" data-nav="facts" aria-pressed="false">Hidden Facts</button>
+      <button type="button" class="nav-tab nav-tab--isro" data-nav="isro" aria-pressed="false">ISRO India</button>
+      <button type="button" class="nav-tab" data-nav="quiz" aria-pressed="false">Quiz</button>
+      <button type="button" class="nav-tab" data-nav="credits" aria-pressed="false">Credits</button>
+    </nav>
+
+    <div class="hud-actions">
+      <div class="search-box" role="search">
+        <label for="global-search" class="sr-only">Search planets, moons, spacecraft, or ISRO missions</label>
+        <input id="global-search" type="search" placeholder="Search objects, ISRO…" autocomplete="off" />
+        <div id="search-results" class="search-results" hidden></div>
       </div>
+      <button id="btn-tour" type="button" class="btn-tour">Guided Tour</button>
+    </div>
+  </header>
 
-      <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
-        <a href="../index.html">Home</a>
-        <a href="../index.html#topics">All Topics</a>
-        <a href="../index.html#about">About ScienceXplor</a>
-      </nav>
-    </header>
+  <div class="hero-badge">
+    <h1>Our Solar System</h1>
+    <p>Sun (left) &rarr; Neptune (right) &middot; Click any world, moon, or probe</p>
+  </div>
 
-    <main id="main-content" class="topic-main">
-      <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="../index.html">Home</a>
-        <span aria-hidden="true">/</span>
-        <a href="../index.html#topics">Space &amp; Physics</a>
-        <span aria-hidden="true">/</span>
-        <span aria-current="page">Solar System</span>
-      </nav>
+  <div id="tour-bar" class="tour-bar" hidden aria-live="polite">
+    <button id="tour-prev" type="button" class="dock-btn">&larr; Prev</button>
+    <span id="tour-label" class="tour-step-label">1/13</span>
+    <button id="tour-next" type="button" class="dock-btn dock-btn--primary">Next &rarr;</button>
+    <button id="tour-exit" type="button" class="dock-btn">Exit</button>
+  </div>
 
-      <section class="topic-hero" aria-labelledby="topic-heading">
+  <button id="scale-pill" type="button" class="scale-pill" title="Compare actual astronomical distances">
+    Visual Scale &middot; Real Distances
+  </button>
+
+  <div class="control-dock" role="toolbar" aria-label="Simulation controls">
+    <button id="ctrl-play" type="button" class="dock-btn dock-btn--primary" aria-pressed="false">Pause</button>
+    <label class="speed-wrap" for="ctrl-speed">
+      <span>Speed</span>
+      <input id="ctrl-speed" type="range" min="0.2" max="6" step="0.2" value="1" />
+      <span id="ctrl-speed-val">1.0&times;</span>
+    </label>
+    <span class="dock-divider" aria-hidden="true"></span>
+    <button id="ctrl-lineup" type="button" class="dock-btn" title="Snap planets into left-to-right astronomical order">Lineup</button>
+    <button id="ctrl-reset" type="button" class="dock-btn" title="Reset camera to overview">Reset</button>
+    <button id="ctrl-zoom-in" type="button" class="dock-btn" aria-label="Zoom in">+</button>
+    <button id="ctrl-zoom-out" type="button" class="dock-btn" aria-label="Zoom out">&minus;</button>
+    <span class="dock-divider" aria-hidden="true"></span>
+    <button id="ctrl-orbits" type="button" class="dock-btn is-active" aria-pressed="true">Orbits</button>
+    <button id="ctrl-labels" type="button" class="dock-btn is-active" aria-pressed="true">Labels</button>
+    <button id="ctrl-moons" type="button" class="dock-btn is-active" aria-pressed="true">Moons</button>
+    <button id="ctrl-probes" type="button" class="dock-btn is-active" aria-pressed="true">Probes</button>
+  </div>
+
+  <button id="credits-btn" type="button" class="credits-btn">Sources &amp; Credits</button>
+
+  <aside id="inspector" class="inspector" hidden aria-label="Selected object details">
+    <div class="inspector-head">
+      <div>
+        <p id="inspector-kicker" class="inspector-kicker"></p>
+        <h2 id="inspector-title" class="inspector-title"></h2>
+        <p id="inspector-sub" class="inspector-sub"></p>
+      </div>
+      <button id="inspector-close" type="button" class="close-btn" aria-label="Close inspector panel">&times;</button>
+    </div>
+    <div id="inspector-body" class="inspector-body"></div>
+  </aside>
+
+  <div id="modal-overlay" class="modal-overlay" hidden>
+    <section class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
         <div>
-          <div class="topic-eyebrow-row">
-            <span class="discipline-tag discipline-tag--space">Module 01 &middot; Space &amp; Physics</span>
-            <span class="read-time">6 min read</span>
-          </div>
-          <h1 id="topic-heading" class="topic-title">Solar System</h1>
-          <p class="topic-summary">A gravitationally bound system anchored by the Sun — a G-type main-sequence star holding 99.86% of the system’s total mass — surrounded by eight diverse planets, dwarf planets, moons, asteroids, and icy comets.</p>
+          <p id="modal-kicker" class="inspector-kicker"></p>
+          <h2 id="modal-title"></h2>
+          <p id="modal-sub"></p>
         </div>
-
-        <figure class="topic-hero-media">
-          <img src="../assets/images/solar-system.webp" alt="Photorealistic deep-space view of the Solar System with the Sun illuminating Earth, Mars, Jupiter, and ringed Saturn" width="1152" height="864" loading="eager" decoding="async" />
-        </figure>
-      </section>
-
-      <section class="topic-stats" aria-label="Key scientific measurements">
-          <div class="stat-card">
-            <span class="stat-label">Central Star Mass</span>
-            <span class="stat-value">99.86%</span>
-            <span class="stat-detail">of total system mass</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-label">Earth–Sun Distance</span>
-            <span class="stat-value">1 AU</span>
-            <span class="stat-detail">149.6 million km</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-label">Estimated Age</span>
-            <span class="stat-value">4.6 Gyr</span>
-            <span class="stat-detail">formed from solar nebula</span>
-          </div>
-      </section>
-
-      <section class="formula-banner" aria-label="Core scientific principle">
-        <div class="formula-meta">
-          <p class="formula-label">Kepler’s Third Law</p>
-          <p class="formula-note">The square of a planet’s orbital period (T) is proportional to the cube of its semi-major axis (a).</p>
-        </div>
-        <div class="formula-expr">T² = (4π² / GM) · a³</div>
-      </section>
-
-      <section aria-labelledby="concepts-heading">
-        <h2 id="concepts-heading" class="section-heading">Core Concepts</h2>
-        <p class="section-sub">Essential principles and mechanisms behind Solar System.</p>
-        <div class="concepts-grid">
-          <article class="concept-card">
-            <span class="concept-num">01</span>
-            <h3>Terrestrial vs. Giant Worlds</h3>
-            <p>Four dense rocky inner planets (Mercury, Venus, Earth, Mars) orbit close to the Sun where heat boiled away volatile gases. Beyond the frost line, gas giants (Jupiter, Saturn) and ice giants (Uranus, Neptune) accreted massive hydrogen, helium, and icy envelopes.</p>
-          </article>
-          <article class="concept-card">
-            <span class="concept-num">02</span>
-            <h3>Elliptical Orbits &amp; Angular Momentum</h3>
-            <p>Planets trace elliptical paths with the Sun at one focus. As a planet swings closer to perihelion, conservation of angular momentum speeds it up so it sweeps equal orbital areas in equal time intervals.</p>
-          </article>
-          <article class="concept-card">
-            <span class="concept-num">03</span>
-            <h3>Goldilocks Habitable Zone</h3>
-            <p>Liquid water remains stable where stellar irradiance balances planetary thermal emission. Earth’s magnetic field, atmosphere, and orbital distance together preserve oceans that sustain complex life.</p>
-          </article>
-          <article class="concept-card">
-            <span class="concept-num">04</span>
-            <h3>Small Bodies &amp; Cosmic History</h3>
-            <p>The Asteroid Belt, Kuiper Belt, and Oort Cloud preserve pristine building blocks from planetary formation. Studying their composition reveals how water and organic molecules arrived on early Earth.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="quiz-section" aria-labelledby="quiz-heading">
-        <div class="quiz-header">
-          <div>
-            <h2 id="quiz-heading" class="section-heading">Knowledge Check</h2>
-            <p class="section-sub">Test your understanding with instant feedback.</p>
-          </div>
-          <span id="quiz-status" class="quiz-status" aria-live="polite">0 / 3 answered</span>
-        </div>
-
-        <div id="quiz-list" class="quiz-list"></div>
-
-        <div class="quiz-footer">
-          <p id="quiz-score" class="quiz-score" aria-live="polite">Answer all 3 questions to record module progress.</p>
-          <button id="quiz-retry" class="ctrl-btn" type="button">Reset quiz</button>
-        </div>
-      </section>
-
-      <nav class="module-pager" aria-label="Adjacent science modules">
-        <a class="pager-link" href="./sound-waves.html">
-          <span class="pager-dir">&larr; Previous Module (10)</span>
-          <span class="pager-title">Sound &amp; Waves</span>
-        </a>
-        <a class="pager-link pager-link--next" href="./water-cycle.html">
-          <span class="pager-dir">Next Module (02) &rarr;</span>
-          <span class="pager-title">Water Cycle</span>
-        </a>
-      </nav>
-    </main>
-
-    <footer>
-      <div class="footer-inner">
-        <span>&copy; 2026 ScienceXplor &middot; Visual Science Exploration Platform</span>
-        <div class="footer-links">
-          <a href="../index.html#topics">All Modules</a>
-          <a href="../index.html#about">About</a>
-          <a href="#main-content">Back to top &uarr;</a>
-        </div>
+        <button id="modal-close" type="button" class="close-btn" aria-label="Close panel">&times;</button>
       </div>
-    </footer>
+      <div id="modal-body" class="modal-body"></div>
+    </section>
+  </div>
+
+  <div id="fallback-banner" class="fallback-banner" role="alert" hidden>
+    <h2>WebGL Unavailable</h2>
+    <p>Your browser or graphics context could not start the 3D scene. Use the top navigation tabs (Planets, Moons, Satellites, Distances, Hidden Facts, ISRO India) to explore the full dataset.</p>
   </div>
 
   <script src="../assets/js/topics-data.js" defer></script>
-  <script src="../assets/js/topic-page.js" defer></script>
+  <script type="module" src="../assets/solar-system/js/ui/app.js"></script>
 </body>
 </html>
