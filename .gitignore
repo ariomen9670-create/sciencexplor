@@ -1,0 +1,29 @@
+# Dependencies & tooling
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Build, cache & test artifacts
+dist/
+build/
+coverage/
+playwright-report/
+test-results/
+tests/screenshots/
+*.log
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
