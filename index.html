@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self';" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>ScienceXplor — Interactive Visual Science Platform</title>
+  <meta name="description" content="Explore ten foundational topics across space, physics, earth science, and biology through an interactive orbital showcase, crisp scientific visuals, core equations, and knowledge checks." />
+  <meta property="og:title" content="ScienceXplor — Explore Science in Motion" />
+  <meta property="og:description" content="Interactive visual science modules covering astronomy, physics, earth systems, and biology." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#070d18" />
+  <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <canvas id="sciencexplor-particles" aria-hidden="true"></canvas>
+
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="logo" href="./index.html" aria-label="ScienceXplor home">
+          <span class="logo-mark" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+              <circle cx="16" cy="16" r="3.4" fill="#f5a623"/>
+              <ellipse cx="16" cy="16" rx="12" ry="5" stroke="#38bdf8" stroke-width="1.8" transform="rotate(-28 16 16)"/>
+              <ellipse cx="16" cy="16" rx="12" ry="5" stroke="#e2e8f0" stroke-width="1.2" stroke-opacity="0.5" transform="rotate(34 16 16)"/>
+              <circle cx="25.8" cy="10.8" r="2" fill="#67e8f9"/>
+            </svg>
+          </span>
+          <span>ScienceXplor</span>
+        </a>
+
+        <nav class="nav" aria-label="Primary navigation">
+          <a href="#topics" class="is-active" data-nav-filter="All">All Topics</a>
+          <a href="#topics" data-nav-filter="Space & Physics">Space &amp; Physics</a>
+          <a href="#topics" data-nav-filter="Earth & Life">Earth &amp; Life</a>
+          <a href="#about">About</a>
+        </nav>
+
+        <div class="topbar-actions">
+          <a class="btn-primary" href="#topics">Explore Modules</a>
+          <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7"/>
+              <line x1="4" y1="12" x2="20" y2="12"/>
+              <line x1="4" y1="17" x2="20" y2="17"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
+        <a href="#topics" data-nav-filter="All">All Topics</a>
+        <a href="#topics" data-nav-filter="Space & Physics">Space &amp; Physics</a>
+        <a href="#topics" data-nav-filter="Earth & Life">Earth &amp; Life</a>
+        <a href="#about">About ScienceXplor</a>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section class="hero" aria-labelledby="hero-heading">
+        <p class="eyebrow">Observatory Edition &middot; 10 Visual Science Modules</p>
+        <h1 id="hero-heading" class="title">
+          <span>Explore Science</span>
+          <span>in Motion</span>
+        </h1>
+        <p class="sub">Journey across astronomy, physics, Earth systems, and biology through interactive visual modules, core scientific laws, and quick concept checks.</p>
+
+        <div class="controls">
+          <div class="segmented" role="group" aria-label="Filter science topics by discipline">
+            <button type="button" aria-pressed="true" class="is-active" data-filter="All">All (10)</button>
+            <button type="button" aria-pressed="false" data-filter="Space & Physics">Space &amp; Physics</button>
+            <button type="button" aria-pressed="false" data-filter="Earth & Life">Earth &amp; Life</button>
+          </div>
+
+          <div class="carousel-nav-group" aria-label="Carousel navigation">
+            <button id="carousel-prev" class="icon-btn" type="button" aria-label="Previous science topic">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"/>
+              </svg>
+            </button>
+            <button id="carousel-next" class="icon-btn" type="button" aria-label="Next science topic">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"/>
+              </svg>
+            </button>
+          </div>
+
+          <button id="motion-toggle" class="ctrl-btn" type="button" aria-pressed="false">Pause motion</button>
+        </div>
+
+        <p class="carousel-hint">Drag deck or use arrow keys &middot; Click any card to open module</p>
+        <span id="carousel-live" class="sr-only" aria-live="polite"></span>
+
+        <div class="cards-viewport" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Interactive science topics carousel">
+          <a class="card" href="topics/solar-system.html" data-topic-id="solar-system" data-category="Space & Physics" draggable="false">
+            <span class="card-media">
+              <img class="card-img" src="assets/images/solar-system.webp" alt="Photorealistic deep-space view of the Solar System with the Sun illuminating Earth, Mars, Jupiter, and ringed Saturn" width="1152" height="864" loading="eager" decoding="async" />
+            </span>
+            <span class="card-scrim" aria-hidden="true"></span>
+            <span class="card-content">
+              <span class="card-meta-row">
+                <span class="card-index">01 &middot; Space &amp; Physics</span>
+                <span class="card-category-dot" aria-hidden="true"></span>
+              </span>
+              <span class="card-footer-info">
+                <span class="card-title">Solar System</span>
+                <span class="card-desc">Orbits, planetary atmospheres, moons, and cosmic scale</span>
+                <span class="card-cta">Explore module &rarr;</span>
+              </span>
+            </span>
+          </a>
+
+          <a class="card" href="topics/water-cycle.html" data-topic-id="water-cycle" data-category="Earth & Life" draggable="false">
+            <span class="card-media">
+              <img class="card-img" src="assets/images/water-cycle.webp" alt="Sunlit ocean evaporation mist rising toward cumulus storm clouds, rain falling on emerald mountains, and a river returning to the sea" width="1152" height="864" loading="eager" decoding="async" />
+            </span>
+            <span class="card-scrim" aria-hidden="true"></span>
+            <span class="card-content">
+              <span class="card-meta-row">
+                <span class="card-index">02 &middot; Earth &amp; Life</span>
+                <span class="card-category-dot" aria-hidden="true"></span>
+              </span>
+              <span class="card-footer-info">
+                <span class="card-title">Water Cycle</span>
+                <span class="card-desc">Evaporation, cloud formation, precipitation, and runoff</span>
+                <span class="card-cta">Explore module &rarr;</span>
+              </span>
+            </span>
+          </a>
+
+          <a class="card" href="topics/photosynthesis.html" data-topic-id="photosynthesis" data-category="Earth & Life" draggable="false">
+            <span class="card-media">
+              <img class="card-img" src="assets/images/photosynthesis.webp" alt="Macro photograph of a vibrant green leaf backlit by golden sunlight revealing translucent veins and fresh water droplets" width="1152" height="864" loading="eager" decoding="async" />
+            </span>
+            <span class="card-scrim" aria-hidden="true"></span>
+            <span class="card-content">
+              <span class="card-meta-row">
+                <span class="card-index">03 &middot; Earth &amp; Life</span>
+                <span class="card-category-dot" aria-hidden="true"></span>
+              </span>
+              <span class="card-footer-info">
+                <span class="card-title">Photosynthesis</span>
+                <span class="card-desc">Light capture, carbon fixation, and cellular oxygen release</span>
+                <span class="card-cta">Explore module &rarr;</span>
+              </span>
+            </span>
+          </a>
+
+          <a class="card" href="topics/human-body.html" data-topic-id="human-body" data-category="Earth & Life" draggable="false">
+            <span class="card-media">
+              <img class="card-img" src="assets/images/human-body.webp" alt="Translucent anatomical visualization of the human upper body showing the amber heart, arterial network, ice-blue lungs, and brain pathways" width="1152" height="864" loading="eager" decoding="async" />
+            </span>
+            <span class="card-scrim" aria-hidden="true"></span>
+            <span class="card-content">
+              <span class="card-meta-row">
+                <span class="card-index">04 &middot; Earth &amp; Life</span>
+                <span class="card-category-dot" aria-hidden="true"></span>
+              </span>
+              <span class="card-footer-info">
+                <span class="card-title">Human Body</span>
+                <span class="card-desc">Circulatory networks, respiration, organs, and neural signals</span>
+                <span class="card-cta">Explore module &rarr;</span>
+              </span>
+            </span>
+          </a>
+
+          <a class="card" href="topics/atoms-elements.html" data-topic-id="atoms-elements" data-category="Space & Physics" draggable="false">
+            <span class="card-media">
+              <img class="card-img" src="assets/images/atoms-elements.webp" alt="3D physics visualization of an atom with a glowing gold and steel-blue nucleus surrounded by concentric electron shells" width="1152" height="864" loading="lazy" decoding="async" />
+            </span>
+            <span class="card-scrim" aria-hidden="true"></span>
+            <span class="card-content">
+              <span class="card-meta-row">
+                <span class="card-index">05 &middot; Space &amp; Physics</span>
+                <span class="card-category-dot" aria-hidden="true"></span>
+              </span>
+              <span class="card-footer-info">
+                <span class="card-title">Atoms &amp; Elements</span>
+                <span class="card-desc">Nuclei, quantum electron shells, isotopes, and bonding</span>
+                <span class="card-cta">Explore module &rarr;</span>
+              </span>
+            </span>
+          </a>
+
+          <a class="card" href="topics/electricity-circuits.html" data-topic-id="electricity-circuits" data-category="Space & Physics" draggable="false">
+            <span class="card-media">
+              <img class="card-img" src="assets/images/electricity-circuits.webp" alt="Macro photograph of a gold-plated silicon microprocessor with copper circuit traces illuminated by amber and cyan electrical pulses" width="1152" height="864" loading="lazy" decoding="async" />
+            </span>
+            <span class="card-scrim" aria-hidden="true"></span>
+            <span class="card-content">
+              <span class="card-meta-row">
+                <span class="card-index">06 &middot; Space &amp; Physics</span>
+                <span class="card-category-dot" aria-hidden="true"></span>
+              </span>
+              <span class="card-footer-info">
+                <span class="card-title">Electricity &amp; Circuits</span>
+                <span class="card-desc">Current flow, voltage, resistance, and semiconductor logic</span>
+                <span class="card-cta">Explore module &rarr;</span>
+              </span>
+            </span>
+          </a>
+
+          <a class="card" href="topics/gravity-motion.html" data-topic-id="gravity-motion" data-category="Space & Physics" draggable="false">
+            <span class="card-media">
+              <img class="card-img" src="assets/images/gravity-motion.webp" alt="Rocky golden-lit planet curving translucent blue spacetime contours with a silver moon following a golden orbital trajectory" width="1152" height="864" loading="lazy" decoding="async" />
+            </span>
+            <span class="card-scrim" aria-hidden="true"></span>
+            <span class="card-content">
+              <span class="card-meta-row">
+                <span class="card-index">07 &middot; Space &amp; Physics</span>
+                <span class="card-category-dot" aria-hidden="true"></span>
+              </span>
+              <span class="card-footer-info">
+                <span class="card-title">Gravity &amp; Motion</span>
+                <span class="card-desc">Inertia, acceleration, orbits, and curved spacetime</span>
+                <span class="card-cta">Explore module &rarr;</span>
+              </span>
+            </span>
+          </a>
+
+          <a class="card" href="topics/volcanoes-earth.html" data-topic-id="volcanoes-earth" data-category="Earth & Life" draggable="false">
+            <span class="card-media">
+              <img class="card-img" src="assets/images/volcanoes-earth.webp" alt="Active volcanic crater at twilight with glowing molten golden-orange lava rivers cascading over dark basalt cliffs" width="1152" height="864" loading="lazy" decoding="async" />
+            </span>
+            <span class="card-scrim" aria-hidden="true"></span>
+            <span class="card-content">
+              <span class="card-meta-row">
+                <span class="card-index">08 &middot; Earth &amp; Life</span>
+                <span class="card-category-dot" aria-hidden="true"></span>
+              </span>
+              <span class="card-footer-info">
+                <span class="card-title">Volcanoes &amp; Earth</span>
+                <span class="card-desc">Tectonic plates, magma chambers, eruptions, and strata</span>
+                <span class="card-cta">Explore module &rarr;</span>
+              </span>
+            </span>
+          </a>
+
+          <a class="card" href="topics/dna-genetics.html" data-topic-id="dna-genetics" data-category="Earth & Life" draggable="false">
+            <span class="card-media">
+              <img class="card-img" src="assets/images/dna-genetics.webp" alt="Sculptural translucent glass DNA double helix with warm golden and ice-blue base pairs floating against a deep midnight background" width="1152" height="864" loading="lazy" decoding="async" />
+            </span>
+            <span class="card-scrim" aria-hidden="true"></span>
+            <span class="card-content">
+              <span class="card-meta-row">
+                <span class="card-index">09 &middot; Earth &amp; Life</span>
+                <span class="card-category-dot" aria-hidden="true"></span>
+              </span>
+              <span class="card-footer-info">
+                <span class="card-title">DNA &amp; Genetics</span>
+                <span class="card-desc">Double helix structure, base pairing, genes, and heredity</span>
+                <span class="card-cta">Explore module &rarr;</span>
+              </span>
+            </span>
+          </a>
+
+          <a class="card" href="topics/sound-waves.html" data-topic-id="sound-waves" data-category="Space & Physics" draggable="false">
+            <span class="card-media">
+              <img class="card-img" src="assets/images/sound-waves.webp" alt="High-resolution Cymatics photograph showing crisp hexagonal standing-wave ripples rim-lit in amber and ice-blue across dark water" width="1152" height="864" loading="lazy" decoding="async" />
+            </span>
+            <span class="card-scrim" aria-hidden="true"></span>
+            <span class="card-content">
+              <span class="card-meta-row">
+                <span class="card-index">10 &middot; Space &amp; Physics</span>
+                <span class="card-category-dot" aria-hidden="true"></span>
+              </span>
+              <span class="card-footer-info">
+                <span class="card-title">Sound &amp; Waves</span>
+                <span class="card-desc">Frequency, amplitude, standing waves, and acoustic resonance</span>
+                <span class="card-cta">Explore module &rarr;</span>
+              </span>
+            </span>
+          </a>
+        </div>
+      </section>
+
+      <section class="metrics-strip" aria-label="Platform highlights">
+        <div class="metrics-grid">
+          <div class="metric-item">
+            <span class="metric-value">10</span>
+            <span class="metric-label">Core Science Modules</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value">2</span>
+            <span class="metric-label">Major Disciplines</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value">30</span>
+            <span class="metric-label">Concept Check Questions</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value" id="completed-count">0 / 10</span>
+            <span class="metric-label">Modules Completed</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="topics" class="directory" aria-labelledby="directory-heading">
+        <div class="directory-header">
+          <div class="directory-title-group">
+            <p class="eyebrow">Module Catalog</p>
+            <h2 id="directory-heading">Explore Every Topic</h2>
+            <p class="directory-sub">Select any module below to examine core concepts, governing equations, key metrics, and an interactive knowledge check.</p>
+          </div>
+
+          <div class="search-wrap" role="search">
+            <label for="topic-search" class="sr-only">Search science topics</label>
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/>
+              <line x1="20" y1="20" x2="16.2" y2="16.2"/>
+            </svg>
+            <input id="topic-search" class="search-input" type="search" placeholder="Search topics, laws, or concepts…" autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="results-bar">
+          <span id="results-count" aria-live="polite">Showing 10 of 10 modules</span>
+          <span id="active-filter-label">Discipline: All</span>
+        </div>
+
+        <div id="topic-grid" class="topic-grid">
+          <a class="topic-tile" href="topics/solar-system.html" data-topic-id="solar-system" data-category="Space & Physics" data-search="solar system orbits planets moons cosmic scale kepler sun saturn jupiter mars earth">
+            <div class="tile-media">
+              <img src="assets/images/solar-system.webp" alt="Solar System planets and Sun illuminated in deep orbit" width="1152" height="864" loading="lazy" decoding="async" />
+              <span class="tile-badge tile-badge--space">01 &middot; Space &amp; Physics</span>
+            </div>
+            <div class="tile-body">
+              <h3>Solar System</h3>
+              <p>Orbits, planetary atmospheres, moons, and cosmic scale anchored by our central G-type star.</p>
+              <div class="tile-foot">
+                <span class="tile-metric">8 Planets &middot; 4.6B yrs</span>
+                <span class="tile-action">Open &rarr;</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="topic-tile" href="topics/water-cycle.html" data-topic-id="water-cycle" data-category="Earth & Life" data-search="water cycle evaporation condensation precipitation clouds aquifers transpiration runoff ocean rain">
+            <div class="tile-media">
+              <img src="assets/images/water-cycle.webp" alt="Ocean evaporation mist rising into rain clouds above mountain rivers" width="1152" height="864" loading="lazy" decoding="async" />
+              <span class="tile-badge tile-badge--earth">02 &middot; Earth &amp; Life</span>
+            </div>
+            <div class="tile-body">
+              <h3>Water Cycle</h3>
+              <p>Evaporation, cloud formation, precipitation, and groundwater recharge powered by solar heat.</p>
+              <div class="tile-foot">
+                <span class="tile-metric">96.5% Oceans &middot; Continuous</span>
+                <span class="tile-action">Open &rarr;</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="topic-tile" href="topics/photosynthesis.html" data-topic-id="photosynthesis" data-category="Earth & Life" data-search="photosynthesis chlorophyll leaf light carbon dioxide glucose oxygen calvin cycle chloroplast">
+            <div class="tile-media">
+              <img src="assets/images/photosynthesis.webp" alt="Backlit green leaf macro revealing translucent veins and dew droplets" width="1152" height="864" loading="lazy" decoding="async" />
+              <span class="tile-badge tile-badge--earth">03 &middot; Earth &amp; Life</span>
+            </div>
+            <div class="tile-body">
+              <h3>Photosynthesis</h3>
+              <p>How chloroplasts capture photons to convert CO₂ and water into cellular fuel and oxygen.</p>
+              <div class="tile-foot">
+                <span class="tile-metric">430 / 660 nm &middot; Light Engine</span>
+                <span class="tile-action">Open &rarr;</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="topic-tile" href="topics/human-body.html" data-topic-id="human-body" data-category="Earth & Life" data-search="human body anatomy heart lungs neurons circulation respiration cells hemoglobin homeostasis">
+            <div class="tile-media">
+              <img src="assets/images/human-body.webp" alt="Translucent human anatomy illustrating heart, lungs, arteries, and brain pathways" width="1152" height="864" loading="lazy" decoding="async" />
+              <span class="tile-badge tile-badge--earth">04 &middot; Earth &amp; Life</span>
+            </div>
+            <div class="tile-body">
+              <h3>Human Body</h3>
+              <p>Cardiovascular transport, alveolar gas exchange, neural signaling, and homeostatic control.</p>
+              <div class="tile-foot">
+                <span class="tile-metric">~37T Cells &middot; 11 Systems</span>
+                <span class="tile-action">Open &rarr;</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="topic-tile" href="topics/atoms-elements.html" data-topic-id="atoms-elements" data-category="Space & Physics" data-search="atoms elements nucleus proton neutron electron quantum orbital isotope periodic table bonding covalent ionic">
+            <div class="tile-media">
+              <img src="assets/images/atoms-elements.webp" alt="3D visualization of an atomic nucleus surrounded by concentric electron shells" width="1152" height="864" loading="lazy" decoding="async" />
+              <span class="tile-badge tile-badge--space">05 &middot; Space &amp; Physics</span>
+            </div>
+            <div class="tile-body">
+              <h3>Atoms &amp; Elements</h3>
+              <p>Nuclei, isotopes, quantized electron shells, and chemical bonding across 118 elements.</p>
+              <div class="tile-foot">
+                <span class="tile-metric">118 Elements &middot; 0.1 nm</span>
+                <span class="tile-action">Open &rarr;</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="topic-tile" href="topics/electricity-circuits.html" data-topic-id="electricity-circuits" data-category="Space & Physics" data-search="electricity circuits voltage current resistance ohm law semiconductor microchip transistor parallel series">
+            <div class="tile-media">
+              <img src="assets/images/electricity-circuits.webp" alt="Macro gold microprocessor and copper circuit traces carrying electric pulses" width="1152" height="864" loading="lazy" decoding="async" />
+              <span class="tile-badge tile-badge--space">06 &middot; Space &amp; Physics</span>
+            </div>
+            <div class="tile-body">
+              <h3>Electricity &amp; Circuits</h3>
+              <p>Voltage, current, resistance, power grids, and modern silicon transistor logic gates.</p>
+              <div class="tile-foot">
+                <span class="tile-metric">V = I × R &middot; 50 / 60 Hz</span>
+                <span class="tile-action">Open &rarr;</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="topic-tile" href="topics/gravity-motion.html" data-topic-id="gravity-motion" data-category="Space & Physics" data-search="gravity motion newton inertia acceleration orbit spacetime einstein relativity escape velocity force">
+            <div class="tile-media">
+              <img src="assets/images/gravity-motion.webp" alt="Planet curving spacetime contours with an orbiting moon and gravitational arc" width="1152" height="864" loading="lazy" decoding="async" />
+              <span class="tile-badge tile-badge--space">07 &middot; Space &amp; Physics</span>
+            </div>
+            <div class="tile-body">
+              <h3>Gravity &amp; Motion</h3>
+              <p>Newtonian mechanics, inverse-square gravitation, orbital free fall, and curved spacetime.</p>
+              <div class="tile-foot">
+                <span class="tile-metric">g = 9.81 m/s² &middot; 11.2 km/s</span>
+                <span class="tile-action">Open &rarr;</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="topic-tile" href="topics/volcanoes-earth.html" data-topic-id="volcanoes-earth" data-category="Earth & Life" data-search="volcanoes earth geology magma lava tectonic plates crust mantle ring of fire basalt eruption">
+            <div class="tile-media">
+              <img src="assets/images/volcanoes-earth.webp" alt="Active volcano crater erupting glowing lava rivers down dark basalt slopes" width="1152" height="864" loading="lazy" decoding="async" />
+              <span class="tile-badge tile-badge--earth">08 &middot; Earth &amp; Life</span>
+            </div>
+            <div class="tile-body">
+              <h3>Volcanoes &amp; Earth</h3>
+              <p>Shifting tectonic plates, magma viscosity, planetary layers, and volcanic soil renewal.</p>
+              <div class="tile-foot">
+                <span class="tile-metric">1,350+ Active &middot; ~5,500 °C Core</span>
+                <span class="tile-action">Open &rarr;</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="topic-tile" href="topics/dna-genetics.html" data-topic-id="dna-genetics" data-category="Earth & Life" data-search="dna genetics double helix base pairs genes heredity genome mutation epigenetics mrna codon">
+            <div class="tile-media">
+              <img src="assets/images/dna-genetics.webp" alt="Crystal-clear DNA double helix with warm gold and ice-blue base pair rungs" width="1152" height="864" loading="lazy" decoding="async" />
+              <span class="tile-badge tile-badge--earth">09 &middot; Earth &amp; Life</span>
+            </div>
+            <div class="tile-body">
+              <h3>DNA &amp; Genetics</h3>
+              <p>Double-helix architecture, complementary base pairing, transcription, and heredity.</p>
+              <div class="tile-foot">
+                <span class="tile-metric">3.2B Base Pairs &middot; 4 Bases</span>
+                <span class="tile-action">Open &rarr;</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="topic-tile" href="topics/sound-waves.html" data-topic-id="sound-waves" data-category="Space & Physics" data-search="sound waves frequency amplitude resonance doppler cymatics acoustics wavelength hertz decibel">
+            <div class="tile-media">
+              <img src="assets/images/sound-waves.webp" alt="Cymatics harmonic standing-wave interference ripples across dark water" width="1152" height="864" loading="lazy" decoding="async" />
+              <span class="tile-badge tile-badge--space">10 &middot; Space &amp; Physics</span>
+            </div>
+            <div class="tile-body">
+              <h3>Sound &amp; Waves</h3>
+              <p>Compression waves, acoustic resonance, interference nodes, and Doppler frequency shifts.</p>
+              <div class="tile-foot">
+                <span class="tile-metric">343 m/s &middot; 20–20k Hz</span>
+                <span class="tile-action">Open &rarr;</span>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <div id="empty-state" class="empty-state" hidden>
+          <h3>No matching science modules</h3>
+          <p>Try searching for another term or switch back to all disciplines.</p>
+          <button id="reset-filters" class="btn-primary" type="button">Reset filters</button>
+        </div>
+      </section>
+
+      <section id="about" class="about-section" aria-labelledby="about-heading">
+        <div class="about-panel">
+          <div>
+            <p class="eyebrow">About ScienceXplor</p>
+            <h2 id="about-heading">Built for visual curiosity and scientific clarity.</h2>
+            <p>ScienceXplor organizes fundamental concepts across astronomy, physics, Earth science, and biology into focused, distraction-free modules. Every topic pairs subject-matched scientific imagery with concise explanations, core governing equations, and immediate concept checks.</p>
+          </div>
+          <ul class="pillar-list">
+            <li>
+              <strong>Subject-Matched Visuals</strong>
+              <span>High-resolution scientific imagery tailored directly to each module’s physical phenomenon.</span>
+            </li>
+            <li>
+              <strong>Equations With Context</strong>
+              <span>Canonical laws—from Kepler and Newton to Ohm and Chargaff—presented clearly with plain-language notes.</span>
+            </li>
+            <li>
+              <strong>Interactive Self-Checks</strong>
+              <span>Track completed modules locally in your browser with instant explanations for every quiz answer.</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <span>&copy; 2026 ScienceXplor &middot; Visual Science Exploration Platform</span>
+        <div class="footer-links">
+          <a href="#topics" data-nav-filter="Space & Physics">Space &amp; Physics</a>
+          <a href="#topics" data-nav-filter="Earth & Life">Earth &amp; Life</a>
+          <a href="#about">About</a>
+          <a href="#main-content">Back to top &uarr;</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
