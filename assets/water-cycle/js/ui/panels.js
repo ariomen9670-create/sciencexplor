@@ -1,7 +1,7 @@
 /* ScienceXplor — Safe DOM Panel Renderers for Water Cycle (zero innerHTML) */
 import { WATER_STAGES, COMPARISONS, STAGE_QUIZ } from '../data/stages.js';
 import { WATER_DISTRIBUTION, RESIDENCE_TIMES, HIDDEN_FACTS, FACT_CATEGORIES } from '../data/facts.js';
-import { GLOSSARY_TERMS, WATER_MOLECULES } from '../data/glossary.js';
+import { GLOSSARY_TERMS, GROUNDWATER_OVERVIEW } from '../data/glossary.js';
 
 const STORAGE_KEY = 'sciencexplor_completed_modules_v1';
 
@@ -51,7 +51,7 @@ function markCompleted(id) {
   }
 }
 
-export function renderStageInspector(container, stage, { onReplay, onPrev, onNext, onClose, onOpenMolecules }) {
+export function renderStageInspector(container, stage, { onReplay, onPrev, onNext, onClose }) {
   container.textContent = '';
 
   const head = el('div', 'insp-head');
@@ -87,17 +87,10 @@ export function renderStageInspector(container, stage, { onReplay, onPrev, onNex
   metaGrid.append(dCard, eCard);
 
   const actionRow = el('div', 'insp-actions');
-  const replayBtn = el('button', 'btn-pill btn-pill--primary', '↻ Replay stage');
+  const replayBtn = el('button', 'btn-pill btn-pill--primary', '↻ Replay stage animation');
   replayBtn.type = 'button';
   replayBtn.addEventListener('click', () => onReplay(stage.id));
   actionRow.appendChild(replayBtn);
-
-  if (['evaporation', 'condensation', 'precipitation'].includes(stage.id)) {
-    const molBtn = el('button', 'btn-pill btn-pill--ghost', 'Inspect H₂O 3D');
-    molBtn.type = 'button';
-    molBtn.addEventListener('click', onOpenMolecules);
-    actionRow.appendChild(molBtn);
-  }
 
   const body = el('div', 'insp-body');
   body.append(
@@ -135,7 +128,7 @@ export function renderStageInspector(container, stage, { onReplay, onPrev, onNex
 export function renderStagesDirectory(container, activeStageId, onSelectStage) {
   container.textContent = '';
   container.appendChild(
-    el('p', 'modal-intro', 'Choose any of the 7 core stages of Earth’s hydrologic cycle to focus the 3D cutaway diorama or 2D diagram and inspect the science.')
+    el('p', 'modal-intro', 'Choose any of the 7 core stages of Earth’s hydrologic cycle to spotlight its 2D animation and inspect the science.')
   );
   const grid = el('div', 'stage-dir-grid');
   WATER_STAGES.forEach((stage) => {
@@ -156,63 +149,6 @@ export function renderStagesDirectory(container, activeStageId, onSelectStage) {
     grid.appendChild(card);
   });
   container.appendChild(grid);
-}
-
-export function renderMoleculesPanel(container, { mountViewer }) {
-  container.textContent = '';
-  container.appendChild(
-    el('p', 'modal-intro', 'Explore real CC BY 4.0 3D molecular and droplet models from Sketchfab to see how polarity and hydrogen bonds power evaporation, clouds, and rain.')
-  );
-
-  let currentViewer = null;
-
-  const tabs = el('div', 'chip-row');
-  const stageBox = el('div', 'mol-stage');
-  const canvasBox = el('div', 'mol-canvas');
-  const statusEl = el('p', 'mol-status', 'Loading…');
-  stageBox.append(canvasBox, statusEl);
-
-  const infoBox = el('div', 'mol-info');
-
-  function activate(idx) {
-    const item = WATER_MOLECULES[idx];
-    Array.from(tabs.children).forEach((b, i) => {
-      b.classList.toggle('is-active', i === idx);
-      b.setAttribute('aria-pressed', i === idx ? 'true' : 'false');
-    });
-    if (currentViewer) {
-      currentViewer.dispose();
-      currentViewer = null;
-    }
-    canvasBox.textContent = '';
-    currentViewer = mountViewer(canvasBox, item.model, (msg) => {
-      statusEl.textContent = msg;
-    });
-    infoBox.textContent = '';
-    infoBox.append(
-      el('h3', 'mol-title', item.name),
-      el('span', 'mol-formula', item.formula),
-      el('p', 'insp-text', item.summary),
-      el('p', 'insp-source', `Model credit: ${item.credit}`)
-    );
-  }
-
-  WATER_MOLECULES.forEach((m, idx) => {
-    const b = el('button', 'chip-btn', m.name);
-    b.type = 'button';
-    b.addEventListener('click', () => activate(idx));
-    tabs.appendChild(b);
-  });
-
-  container.append(tabs, stageBox, infoBox);
-  activate(0);
-
-  return () => {
-    if (currentViewer) {
-      currentViewer.dispose();
-      currentViewer = null;
-    }
-  };
 }
 
 export function renderFactsPanel(container) {
@@ -327,6 +263,16 @@ export function renderComparePanel(container) {
 
 export function renderGlossaryPanel(container) {
   container.textContent = '';
+
+  const gwBox = el('section', 'panel-block gw-callout');
+  gwBox.append(
+    el('h3', 'panel-h3', GROUNDWATER_OVERVIEW.title),
+    el('p', 'insp-text', GROUNDWATER_OVERVIEW.summary)
+  );
+  const gwSrc = el('p', 'insp-source');
+  gwSrc.append('Source: ', safeLink(GROUNDWATER_OVERVIEW.sourceUrl, GROUNDWATER_OVERVIEW.sourceLabel));
+  gwBox.appendChild(gwSrc);
+
   const search = document.createElement('input');
   search.type = 'search';
   search.className = 'glossary-search';
@@ -359,7 +305,7 @@ export function renderGlossaryPanel(container) {
 
   search.addEventListener('input', () => draw(search.value));
   draw('');
-  container.append(search, emptyMsg, list);
+  container.append(gwBox, search, emptyMsg, list);
 }
 
 export function renderQuizPanel(container) {
@@ -406,9 +352,11 @@ export function renderQuizPanel(container) {
             if (bi === q.answerIndex) {
               b.classList.add('is-correct');
               b.textContent = `✓ Correct — ${q.options[bi]}`;
+            } else if (bi === oi) {
+              b.classList.add('is-wrong');
+              b.textContent = `✗ Incorrect — ${q.options[bi]}`;
             } else {
               b.textContent = q.options[bi];
-              if (bi === oi) b.classList.add('is-wrong');
             }
           });
           feedback.hidden = false;
@@ -438,47 +386,31 @@ export function renderQuizPanel(container) {
 export function renderCreditsPanel(container) {
   container.textContent = '';
   container.appendChild(
-    el('p', 'modal-intro', 'Every 3D model, 2D scientific cross-section, and stage illustration comes from freely licensed human-created or public-domain sources. Zero AI-generated assets are used in this Water Cycle module.')
+    el('p', 'modal-intro', 'All external diagrams and stage illustrations come from freely licensed human-created or public-domain scientific sources. Zero AI-generated images or illustrations are used in this Water Cycle Lab.')
   );
-
-  const modelLinks = [
-    ['Water Cycle (Animated) — RODX81 (shared by Clement Abai), CC BY 4.0', 'https://sketchfab.com/3d-models/water-cycle-animated-203e16058fa94e618829447db71ddba4'],
-    ['Fluffy Cloud — Loïc Norgeot, CC BY 4.0', 'https://sketchfab.com/3d-models/fluffy-cloud-2c887a28840f47cfae6b5dee0d11b842'],
-    ['Looping Snow 2 — Elin, CC BY 4.0', 'https://sketchfab.com/3d-models/looping-snow-2-939d059c7a43424f93c3e8e44e1d5489'],
-    ['drop of water — furret, CC BY 4.0', 'https://sketchfab.com/3d-models/drop-of-water-dcbdc5e8905449ad95a47720e4d3c57c'],
-    ['H2O Molecule — Mehdi Mirzaie, CC BY 4.0', 'https://sketchfab.com/3d-models/h2o-molecule-e181944932084b5dbb4d5b625a5e9b10'],
-    ['Structure of liquid water — Justus Mutanen, CC BY 4.0', 'https://sketchfab.com/3d-models/structure-of-liquid-water-bbf17bb125f440d5ab2c71af13e5e6eb'],
-    ['Low Poly Tree Scene Free — Nicholas-3D, CC BY 4.0', 'https://sketchfab.com/3d-models/low-poly-tree-scene-free-89daa5e21f0d4f08a59dba0d566e88bd'],
-    ['Plants Asset Set — Em Marshall, CC BY 4.0', 'https://sketchfab.com/3d-models/plants-asset-set-2edf52774f4d4cde8d8c3a19b8dda205'],
-  ];
-  const mBlock = el('section', 'panel-block');
-  mBlock.appendChild(el('h3', 'panel-h3', '3D Models (CC BY 4.0 via Sketchfab / Zeus-Cyclonix)'));
-  const mUl = el('ul', 'insp-list');
-  modelLinks.forEach(([label, url]) => {
-    const li = document.createElement('li');
-    li.appendChild(safeLink(url, label));
-    mUl.appendChild(li);
-  });
-  mBlock.append(mUl, el('p', 'panel-note', 'No GPL-3.0 source code was copied. Magma-colored map/emissiveMap pixels of water-cycle.glb are repainted at runtime into slate bedrock.'));
-  container.appendChild(mBlock);
 
   const assetLinks = [
     ['USGS Natural Water Cycle (no text) — Public Domain (PD-USGov)', 'https://commons.wikimedia.org/wiki/File:Watercycle-notext.jpg'],
     ['Water cycle diagram (vector SVG, based on UPGro) — CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Water_cycle_diagram.svg'],
-    ['Sun surface texture — Solar System Scope, CC BY 4.0', 'https://www.solarsystemscope.com/textures/'],
-    ['10 handcrafted stage SVGs — Maninae/follow-the-drop (SVG fallback set), MIT', 'https://github.com/Maninae/follow-the-drop'],
-    ['Three.js 0.172.0 — MIT License', 'https://github.com/mrdoob/three.js/'],
+    ['10 handcrafted stage SVGs — Maninae/follow-the-drop (MIT License)', 'https://github.com/Maninae/follow-the-drop'],
   ];
   const aBlock = el('section', 'panel-block');
-  aBlock.appendChild(el('h3', 'panel-h3', '2D Diagrams, Sun Texture & Stage Illustrations'));
+  aBlock.appendChild(el('h3', 'panel-h3', 'Externally Sourced 2D Diagrams & Stage Illustrations'));
   const aUl = el('ul', 'insp-list');
   assetLinks.forEach(([label, url]) => {
     const li = document.createElement('li');
     li.appendChild(safeLink(url, label));
     aUl.appendChild(li);
   });
-  aBlock.append(aUl, el('p', 'panel-note', 'CC BY-SA 4.0 applies to the unmodified Wikimedia vector SVG; see assets/water-cycle/CREDITS.md for full license links.'));
+  aBlock.append(aUl, el('p', 'panel-note', 'CC BY-SA 4.0 applies to the Wikimedia vector SVG (explicit viewBox added for responsive display); see assets/water-cycle/CREDITS.md for full license details.'));
   container.appendChild(aBlock);
+
+  const fallbackBlock = el('section', 'panel-block');
+  fallbackBlock.append(
+    el('h3', 'panel-h3', 'Native Technical Fallback Animations'),
+    el('p', 'insp-text', 'The default Animated Landscape view combines native HTML/CSS, hand-authored SVG landscape geometry, and a real-time Canvas 2D particle system (vapor, transpiration mist, rain, alpine snow, runoff, soil infiltration, and aquifer flow) as a technical animation fallback where free pre-animated watershed SVGs/Lotties were unavailable. These are not claimed as externally sourced models.')
+  );
+  container.appendChild(fallbackBlock);
 
   const refs = el('section', 'panel-block');
   refs.appendChild(el('h3', 'panel-h3', 'Scientific References'));
@@ -486,6 +418,7 @@ export function renderCreditsPanel(container) {
   [
     ['USGS Water Science School — The Water Cycle', 'https://www.usgs.gov/water-science-school/science/water-cycle'],
     ['USGS — How Much Water is There on Earth?', 'https://www.usgs.gov/water-science-school/science/how-much-water-there-earth'],
+    ['USGS — Groundwater and the Water Cycle', 'https://www.usgs.gov/water-science-school/science/groundwater-flow-and-water-cycle'],
     ['NASA Earth Observatory — The Water Cycle', 'https://science.nasa.gov/earth/earth-observatory/the-water-cycle/'],
     ['NOAA — Hydrologic Cycle', 'https://www.weather.gov/jetstream/hydro'],
   ].forEach(([label, url]) => {

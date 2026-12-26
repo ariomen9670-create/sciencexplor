@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' blob:; form-action 'self'; object-src 'none'; base-uri 'self';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; object-src 'none'; base-uri 'self';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <title>Interactive 2D + 3D Water Cycle — ScienceXplor</title>
-  <meta name="description" content="Explore evaporation, transpiration, condensation, precipitation, runoff, infiltration, groundwater, and water collection inside an interactive 3D cutaway watershed diorama and animated 2D scientific cross-section." />
-  <meta property="og:title" content="Interactive 2D + 3D Water Cycle — ScienceXplor" />
-  <meta property="og:description" content="Animated 3D cutaway watershed diorama + 2D USGS cross-section with real CC BY 4.0 models, guided tour, and H₂O molecule viewer." />
+  <title>Interactive 2D Water Cycle Lab — ScienceXplor</title>
+  <meta name="description" content="Explore evaporation, transpiration, condensation, precipitation, runoff, infiltration, groundwater, and water collection inside an interactive, fully animated 2D water cycle watershed with USGS and Wikimedia diagrams, guided tour, and quiz." />
+  <meta property="og:title" content="Interactive 2D Water Cycle Lab — ScienceXplor" />
+  <meta property="og:description" content="Animated 2D scientific water cycle experience with 7 interactive stages, live particle hydrology, USGS diagram, 10-step guided tour, glossary, and quiz." />
   <meta property="og:type" content="article" />
-  <meta name="theme-color" content="#4b94ce" />
+  <meta name="theme-color" content="#3c88c4" />
   <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,37 +18,19 @@
   <link rel="stylesheet" href="../assets/water-cycle/css/water-cycle.css" />
 </head>
 <body data-topic-id="water-cycle">
-  <div id="loader-overlay" class="loader-overlay" role="status" aria-live="polite">
-    <div class="loader-ring" aria-hidden="true"></div>
-    <p class="loader-title">Launching Water Cycle Lab</p>
-    <p id="loader-sub" class="loader-sub">Loading CC BY 4.0 3D watershed models…</p>
-  </div>
-
-  <!-- 3D Floating Cutaway Diorama -->
-  <div id="scene-3d-wrap" class="scene-3d-wrap">
-    <div id="water-canvas" class="water-canvas" role="img" aria-label="Interactive 3D cutaway water cycle diorama showing the Sun on the upper left warming the ocean, rising vapor forming clouds, rain and snow falling on mountains, a river flowing to the sea, and underground groundwater returning to the ocean"></div>
-    <div id="labels-layer" class="labels-layer" aria-label="Interactive water cycle stage markers"></div>
-  </div>
-
-  <!-- 2D Interactive Animated Cross-Section -->
-  <div id="scene-2d" class="scene-2d" hidden aria-label="Interactive animated 2D water cycle cross-section diagram"></div>
+  <!-- Main Interactive 2D Water Cycle Canvas Stage -->
+  <main id="scene-2d" class="scene-2d" aria-label="Interactive animated 2D water cycle illustration and cross-section diagrams"></main>
 
   <!-- Top Navigation Chrome -->
   <header class="hud-topbar">
     <div class="brand-group">
       <a class="back-link" href="../index.html#topics">&larr; ScienceXplor</a>
-      <h1 class="brand-title">Water Cycle <span>2D + 3D</span></h1>
-    </div>
-
-    <div class="view-switch" role="group" aria-label="View mode">
-      <button id="view-3d-btn" class="view-btn is-active" type="button" aria-pressed="true">3D Diorama</button>
-      <button id="view-2d-btn" class="view-btn" type="button" aria-pressed="false">2D Diagram</button>
+      <h1 class="brand-title">Water Cycle <span>2D Lab</span></h1>
     </div>
 
     <nav class="hud-nav" aria-label="Water Cycle sections">
       <button class="nav-btn" type="button" data-nav="stages">Stages</button>
-      <button class="nav-btn" type="button" data-nav="molecules">Molecules</button>
-      <button class="nav-btn" type="button" data-nav="facts">Facts</button>
+      <button class="nav-btn" type="button" data-nav="facts">Hidden Facts</button>
       <button class="nav-btn" type="button" data-nav="compare">Compare</button>
       <button class="nav-btn" type="button" data-nav="glossary">Glossary</button>
       <button class="nav-btn" type="button" data-nav="quiz">Quiz</button>
@@ -56,8 +38,7 @@
     </nav>
   </header>
 
-  <div id="fallback-banner" class="fallback-banner" role="alert" hidden></div>
-  <div class="scale-pill">Drag to orbit &middot; Scroll to zoom &middot; Not to physical scale</div>
+  <div class="scale-pill">Click any numbered pin or stage below &middot; Scientific schematic (not to scale)</div>
 
   <!-- Stage Inspector Slide-In Panel -->
   <aside id="stage-inspector" class="stage-inspector" aria-label="Selected water cycle stage details" hidden></aside>
@@ -73,11 +54,11 @@
     <div class="tour-actions">
       <button id="tour-prev-btn" class="dock-btn" type="button">&larr; Prev</button>
       <button id="tour-pause-btn" class="dock-btn" type="button">Pause</button>
-      <button id="tour-next-btn" class="dock-btn" type="button">Next &rarr;</button>
+      <button id="tour-next-btn" class="dock-btn" type="button">Skip / Next &rarr;</button>
     </div>
   </section>
 
-  <!-- Weather Controls Popover -->
+  <!-- Weather / Climate Controls Popover -->
   <section id="weather-panel" class="weather-panel" aria-label="Environmental parameters" hidden>
     <div class="slider-row">
       <label for="temp-slider">Sun’s Heat</label>
@@ -100,7 +81,7 @@
   <footer class="hud-bottom">
     <div id="stage-rail" class="stage-rail" role="group" aria-label="Water cycle stages"></div>
     <div class="control-dock" role="toolbar" aria-label="Simulation controls">
-      <button id="play-pause-btn" class="dock-btn" type="button" aria-pressed="false">&#9208; Pause</button>
+      <button id="play-pause-btn" class="dock-btn dock-btn--primary" type="button" aria-pressed="false">&#9208; Pause</button>
       <select id="speed-select" class="speed-select" aria-label="Simulation speed">
         <option value="0.5">0.5&times;</option>
         <option value="1" selected>1&times;</option>
@@ -108,7 +89,7 @@
         <option value="2.5">2.5&times;</option>
       </select>
       <span class="dock-sep" aria-hidden="true"></span>
-      <button id="tour-btn" class="dock-btn" type="button" aria-pressed="false">Guided Tour</button>
+      <button id="tour-btn" class="dock-btn dock-btn--accent" type="button" aria-pressed="false">Guided Tour</button>
       <button id="toggle-labels" class="dock-btn is-active" type="button" aria-pressed="true">Labels</button>
       <button id="toggle-rays" class="dock-btn is-active" type="button" aria-pressed="true">Sun Rays</button>
       <button id="toggle-arrows" class="dock-btn is-active" type="button" aria-pressed="true">Arrows</button>
@@ -120,7 +101,7 @@
     </div>
   </footer>
 
-  <!-- Modal Dialog (Stages, Molecules, Facts, Compare, Glossary, Quiz, Credits) -->
+  <!-- Modal Dialog (Stages, Hidden Facts, Compare, Glossary, Quiz, Credits) -->
   <div id="modal-overlay" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
     <div class="modal-dialog">
       <header class="modal-header">

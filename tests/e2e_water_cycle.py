@@ -1,8 +1,7 @@
-"""Headless Chromium E2E verification for ScienceXplor 2D + 3D Water Cycle Lab."""
+"""Headless Chromium E2E test for ScienceXplor Pure 2D Animated Water Cycle Lab."""
 import functools
 import http.server
 import threading
-import time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -15,26 +14,20 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
     def log_message(self, format, *args):  # noqa: A002
         return
 
-    def handle_one_request(self):
+    def handle(self):
         try:
-            super().handle_one_request()
+            super().handle()
         except (BrokenPipeError, ConnectionResetError):
-            return
+            pass
 
 
 def start_server():
     handler = functools.partial(QuietHandler, directory=str(ROOT))
     httpd = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
-    httpd.daemon_threads = True
     port = httpd.server_address[1]
     thread = threading.Thread(target=httpd.serve_forever, daemon=True)
     thread.start()
     return httpd, port
-
-
-def assert_no_overflow(page, label):
-    overflow = page.evaluate("document.documentElement.scrollWidth - window.innerWidth")
-    assert overflow <= 1, f"Horizontal overflow on {label}: {overflow}px"
 
 
 def run():
@@ -43,24 +36,14 @@ def run():
     console_errors = []
     page_errors = []
     failed_local = []
-    t0 = time.time()
-
-    def log(msg):
-        print(f"[+{time.time() - t0:.1f}s] {msg}", flush=True)
 
     try:
         with sync_playwright() as p:
             browser = p.chromium.launch(
                 executable_path="/usr/bin/google-chrome",
-                args=[
-                    "--no-sandbox",
-                    "--use-gl=angle",
-                    "--use-angle=swiftshader-webgl",
-                    "--enable-webgl",
-                    "--enable-unsafe-swiftshader",
-                ],
+                args=["--no-sandbox"],
             )
-            context = browser.new_context(viewport={"width": 1440, "height": 900})
+            context = browser.new_context(viewport={"width": 1440, "height": 860})
             page = context.new_page()
 
             page.on("console", lambda msg: console_errors.append(msg.text) if msg.type == "error" else None)
@@ -75,135 +58,117 @@ def run():
             page.route("https://fonts.googleapis.com/**", lambda route: route.abort())
             page.route("https://fonts.gstatic.com/**", lambda route: route.abort())
 
-            # 1. Load 3D Water Cycle diorama
-            log("1. loading 3D water cycle")
-            page.goto(f"{base_url}/topics/water-cycle.html", wait_until="domcontentloaded", timeout=30000)
-            page.wait_for_function("() => document.querySelector('#loader-overlay').classList.contains('is-hidden')", timeout=30000)
-            page.wait_for_timeout(1400)
-            assert_no_overflow(page, "wc-3d-desktop")
-
-            canvas_box = page.locator("#water-canvas canvas").bounding_box()
-            assert canvas_box and canvas_box["width"] >= 1000 and canvas_box["height"] >= 600, f"Bad 3D canvas box: {canvas_box}"
-            assert page.evaluate("document.querySelectorAll('.scene-pin').length") == 7, "Expected 7 clickable 3D stage pins"
-            assert page.evaluate("document.querySelector('#fallback-banner').hidden"), "3D fallback should NOT trigger on WebGL Chromium"
-            page.screenshot(path=str(SHOT_DIR / "wc_3d_overview.png"))
-
-            # 2. Stage inspector & MIT SVG illustration
-            log("2. stage inspector & MIT SVG")
-            page.evaluate("document.querySelector('#stage-rail .rail-btn[data-stage-id=\"evaporation\"]').click()")
-            page.wait_for_timeout(1100)
-            assert page.evaluate("!document.querySelector('#stage-inspector').hidden"), "Stage inspector should open"
-            assert "Evaporation" in page.evaluate("document.querySelector('#stage-inspector .insp-title').textContent")
-            svg_ok = page.evaluate(
-                "() => { const i = document.querySelector('#stage-inspector .insp-svg-img'); return i && i.complete && i.naturalWidth > 0; }"
-            )
-            assert svg_ok, "MIT SVG illustration failed to load inside inspector"
-            page.screenshot(path=str(SHOT_DIR / "wc_3d_inspector.png"))
-
-            # Pause simulation, navigate stages, verify weather & guided tour
-            log("3. weather sliders & guided tour")
-            page.evaluate("document.querySelector('#play-pause-btn').click()")
-            assert "Play" in page.evaluate("document.querySelector('#play-pause-btn').textContent")
-            page.evaluate("document.querySelector('#stage-inspector .insp-foot .btn-pill--primary').click()")
-            assert "Transpiration" in page.evaluate("document.querySelector('#stage-inspector .insp-title').textContent")
-            page.evaluate("document.querySelector('#stage-inspector .icon-btn').click()")
-
-            page.evaluate("document.querySelector('#toggle-weather').click()")
-            assert page.evaluate("!document.querySelector('#weather-panel').hidden")
-            page.evaluate("(() => { const el = document.querySelector('#temp-slider'); el.value = '36'; el.dispatchEvent(new Event('input', { bubbles: true })); })()")
-            assert "36" in page.evaluate("document.querySelector('#temp-val').textContent")
-            page.evaluate("document.querySelector('#toggle-weather').click()")
-            page.evaluate("(() => { const el = document.querySelector('#speed-select'); el.value = '1.75'; el.dispatchEvent(new Event('change', { bubbles: true })); })()")
-
-            page.evaluate("document.querySelector('#tour-btn').click()")
-            page.evaluate("document.querySelector('#tour-pause-btn').click()")
-            assert page.evaluate("!document.querySelector('#tour-card').hidden")
-            assert "Step 1 / 10" in page.evaluate("document.querySelector('#tour-step-label').textContent")
-            page.evaluate("document.querySelector('#tour-next-btn').click()")
-            assert "Step 2 / 10" in page.evaluate("document.querySelector('#tour-step-label').textContent")
-            page.evaluate("document.querySelector('#tour-exit-btn').click()")
-            assert page.evaluate("document.querySelector('#tour-card').hidden")
-            page.evaluate("document.querySelector('#play-pause-btn').click()")
-
-            # 4. 2D Diagram mode (pauses 3D rAF)
-            log("4. 2D diagram mode (USGS + Vector SVG)")
-            page.evaluate("document.querySelector('#view-2d-btn').click()")
+            page.goto(f"{base_url}/topics/water-cycle.html", wait_until="domcontentloaded")
+            page.wait_for_selector(".d2-landscape-svg", timeout=8000)
             page.wait_for_timeout(600)
-            assert page.evaluate("!document.querySelector('#scene-2d').hidden")
-            usgs_ok = page.evaluate(
-                "() => { const i = document.querySelector('#scene-2d .d2-img'); return i && i.complete && i.naturalWidth > 300; }"
-            )
-            assert usgs_ok, "USGS 2D public domain diagram failed to load"
-            assert page.evaluate("document.querySelectorAll('.d2-pin').length") == 7, "Expected 7 clickable 2D pins"
+
+            # Confirm pure 2D (no WebGL canvas, no 3D models requested)
+            assert page.locator(".d2-fx-canvas").is_visible()
+            assert page.locator(".d2-pin").count() == 7
+            assert page.locator(".rail-btn").count() == 7
+            assert "Water Cycle" in page.locator("h1").text_content()
+            page.screenshot(path=str(SHOT_DIR / "wc_2d_landscape.png"))
+
+            # Verify every one of the 7 stages opens cleanly with valid MIT SVG
+            for stage_id in ["evaporation", "transpiration", "condensation", "precipitation", "runoff", "infiltration", "collection"]:
+                page.locator(f'.rail-btn[data-stage-id="{stage_id}"]').click()
+                page.wait_for_timeout(160)
+                assert page.locator("#stage-inspector").is_visible()
+                svg_ok = page.evaluate(
+                    "() => { const img = document.querySelector('#stage-inspector img.insp-svg-img'); return img && img.complete && img.naturalWidth > 0; }"
+                )
+                assert svg_ok, f"Stage SVG failed to load for {stage_id}"
+
+            # Capture Precipitation inspector spotlight
+            page.locator('.rail-btn[data-stage-id="precipitation"]').click()
+            page.wait_for_timeout(250)
+            page.screenshot(path=str(SHOT_DIR / "wc_2d_inspector.png"))
+
+            # Replay, Next, Close inspector
+            page.locator("#stage-inspector").get_by_role("button", name="Replay stage animation").click()
+            page.locator("#stage-inspector").get_by_role("button", name="Next stage →").click()
+            page.wait_for_timeout(150)
+            page.locator('#stage-inspector button[aria-label="Close stage details"]').click()
+
+            # Switch to USGS Natural Diagram
+            page.locator(".d2-switch-btn", has_text="USGS Natural Diagram").click()
+            page.wait_for_function("() => { const i = document.querySelector('.d2-img'); return i && i.complete && i.naturalWidth > 0; }", timeout=6000)
+            page.wait_for_timeout(300)
             page.screenshot(path=str(SHOT_DIR / "wc_2d_usgs.png"))
 
+            # Switch to Wikimedia Vector Cross-Section
             page.locator(".d2-switch-btn", has_text="Vector Cross-Section").click()
-            page.wait_for_timeout(600)
-            vec_ok = page.evaluate(
-                "() => { const i = document.querySelector('#scene-2d .d2-img'); return i && i.complete && i.naturalWidth > 300; }"
-            )
-            assert vec_ok, "Wikimedia vector SVG diagram failed to load"
+            page.wait_for_function("() => { const i = document.querySelector('.d2-img'); return i && i.complete && i.naturalWidth > 0; }", timeout=6000)
+            page.wait_for_timeout(300)
             page.screenshot(path=str(SHOT_DIR / "wc_2d_vector.png"))
 
-            # Verify 2D Arrows toggle hides .d2-arrows
+            # Return to Animated Landscape
+            page.locator(".d2-switch-btn", has_text="Animated Landscape").click()
+            page.wait_for_timeout(200)
+
+            # Test Pause/Play, Speed, Layer toggles, Climate sliders, Zoom, Reset
+            page.locator("#play-pause-btn").click()
+            assert "true" == page.locator("#play-pause-btn").get_attribute("aria-pressed")
+            page.locator("#play-pause-btn").click()
+            page.locator("#speed-select").select_option("1.75")
+            page.locator("#toggle-rays").click()
             page.locator("#toggle-arrows").click()
-            assert not page.locator(".d2-arrows").is_visible(), "2D arrows should hide when Arrows toggle is off"
-            page.locator("#toggle-arrows").click()
+            page.locator("#toggle-labels").click()
+            assert page.locator(".d2-pins-layer").is_hidden()
+            page.locator("#toggle-labels").click()
+            page.locator("#toggle-weather").click()
+            assert page.locator("#weather-panel").is_visible()
+            page.locator("#hum-slider").fill("92")
+            page.locator("#hum-slider").dispatch_event("input")
+            assert "92%" in page.locator("#hum-val").text_content()
+            page.locator("#toggle-weather").click()
+            page.locator("#zoom-in-btn").click()
+            page.locator("#reset-btn").click()
 
-            # 5. Molecules 3D modal (real h2o.glb)
-            log("5. 3D molecule viewer (h2o.glb)")
-            page.locator('button[data-nav="molecules"]').click()
-            page.wait_for_timeout(1600)
-            mol_box = page.locator(".mol-canvas canvas").bounding_box()
-            assert mol_box and mol_box["height"] >= 200, f"Molecule canvas collapsed: {mol_box}"
-            page.screenshot(path=str(SHOT_DIR / "wc_molecules.png"))
-            page.keyboard.press("Escape")
+            # Test 10-step Guided Tour
+            page.locator("#tour-btn").click()
+            page.wait_for_timeout(250)
+            assert page.locator("#tour-card").is_visible()
+            assert "Step 1 / 10" in page.locator("#tour-step-label").text_content()
+            page.locator("#tour-next-btn").click()
+            assert "Step 2 / 10" in page.locator("#tour-step-label").text_content()
+            page.locator("#tour-prev-btn").click()
+            assert "Step 1 / 10" in page.locator("#tour-step-label").text_content()
+            page.locator("#tour-exit-btn").click()
 
-            # 6. Facts, Compare, Glossary, Credits, Quiz
-            log("6. facts, compare, glossary, credits, quiz")
-            page.locator('button[data-nav="facts"]').click()
-            page.wait_for_timeout(300)
-            assert page.locator(".dist-row").count() == 5
-            assert page.locator(".fact-card").count() == 12
-            page.locator(".chip-btn", has_text="Groundwater").click()
-            assert page.locator(".fact-card").count() == 2
-            page.screenshot(path=str(SHOT_DIR / "wc_facts.png"))
-            page.keyboard.press("Escape")
+            # Test Modals: Stages, Hidden Facts, Compare, Glossary (+Groundwater), Quiz (localStorage), Credits
+            for nav, expect in [
+                ("stages", "Evaporation"),
+                ("facts", "USGS Data"),
+                ("compare", "Evaporation vs"),
+                ("glossary", "How Groundwater Moves Underground"),
+                ("credits", "Native Technical Fallback"),
+            ]:
+                page.locator(f'button[data-nav="{nav}"]').click()
+                page.wait_for_timeout(150)
+                body = page.locator("#modal-body").text_content()
+                assert expect in body, f"Missing '{expect}' in {nav} modal"
+                page.locator("#modal-close").click()
 
-            page.locator('button[data-nav="compare"]').click()
-            assert page.locator(".sci-table").count() == 2
-            page.keyboard.press("Escape")
-
-            page.locator('button[data-nav="glossary"]').click()
-            page.locator(".glossary-search").fill("aquifer")
-            assert page.locator(".glossary-item").count() >= 1
-            page.keyboard.press("Escape")
-
-            page.locator('button[data-nav="credits"]').click()
-            assert "CC BY 4.0" in page.locator("#modal-body").text_content()
-            page.keyboard.press("Escape")
-
+            # Quiz completion -> localStorage
             page.locator('button[data-nav="quiz"]').click()
-            qi = page.locator(".quiz-item")
-            assert qi.count() == 3
-            qi.nth(0).locator(".quiz-option").nth(1).click()
-            qi.nth(1).locator(".quiz-option").nth(2).click()
-            qi.nth(2).locator(".quiz-option").nth(3).click()
-            assert "3 / 3" in page.locator(".quiz-summary").text_content()
-            saved = page.evaluate("() => JSON.parse(localStorage.getItem('sciencexplor_completed_modules_v1') || '[]')")
-            assert "water-cycle" in saved, f"Expected water-cycle persisted, got {saved}"
-            page.keyboard.press("Escape")
+            page.wait_for_timeout(150)
+            items = page.locator("#modal-body .quiz-item")
+            assert items.count() == 3
+            for i in range(3):
+                items.nth(i).locator(".quiz-option").first.click()
+            page.wait_for_timeout(150)
+            assert page.locator("#modal-body .quiz-summary").is_visible()
+            saved = page.evaluate("() => localStorage.getItem('sciencexplor_completed_modules_v1') || ''")
+            assert "water-cycle" in saved, f"water-cycle completion not saved: {saved}"
+            page.locator("#modal-close").click()
 
-            # 7. Mobile 390x844 checks
-            log("7. mobile 390x844 layout")
+            # Mobile responsive check
             page.set_viewport_size({"width": 390, "height": 844})
             page.wait_for_timeout(400)
-            assert_no_overflow(page, "wc-2d-mobile")
-            page.screenshot(path=str(SHOT_DIR / "wc_mobile.png"))
-
-            page.evaluate("document.querySelector('#view-3d-btn').click()")
-            page.wait_for_timeout(800)
-            assert_no_overflow(page, "wc-3d-mobile")
+            overflow = page.evaluate("document.documentElement.scrollWidth - window.innerWidth")
+            assert overflow <= 1, f"Mobile horizontal overflow: {overflow}px"
+            page.screenshot(path=str(SHOT_DIR / "wc_2d_mobile.png"))
 
             browser.close()
     finally:
@@ -217,8 +182,8 @@ def run():
 
     assert not failed_local, f"Failed local requests: {failed_local}"
     assert not page_errors, f"Uncaught page errors: {page_errors}"
-    assert not real_console_errors, f"Console errors (including CSP): {real_console_errors}"
-    log("PASS: All Water Cycle 2D+3D Playwright E2E checks passed (zero CSP/console/network errors).")
+    assert not real_console_errors, f"Console/CSP errors: {real_console_errors}"
+    print("PASS: All pure 2D Water Cycle Lab E2E checks passed.")
 
 
 if __name__ == "__main__":
