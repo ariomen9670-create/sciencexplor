@@ -3,183 +3,93 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' blob:; form-action 'self'; object-src 'none'; base-uri 'self';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <title>Photosynthesis — ScienceXplor</title>
-  <meta name="description" content="The biochemical cornerstone of life on Earth: plants, algae, and cyanobacteria harness sunlight inside chloroplasts to convert carbon dioxide and water into energy-rich glucose while releasing breathable oxygen." />
-  <meta property="og:title" content="Photosynthesis — ScienceXplor" />
-  <meta property="og:description" content="Light capture, carbon fixation, and cellular oxygen release" />
-  <meta property="og:type" content="article" />
-  <meta name="theme-color" content="#070d18" />
+  <title>Interactive 3D Photosynthesis Lab — ScienceXplor</title>
+  <meta name="description" content="Explore a real 3D plant, zoom into the leaf cross-section and chloroplast grana, inspect verified PubChem 3D molecules, test limiting factors, and master the balanced photosynthesis equation." />
+  <meta name="theme-color" content="#14532d" />
   <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css" />
-  <link rel="stylesheet" href="../assets/css/topic.css" />
+  <link rel="stylesheet" href="../assets/photosynthesis/css/photosynthesis.css" />
 </head>
 <body data-topic-id="photosynthesis">
-  <a class="skip-link" href="#main-content">Skip to main content</a>
-  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
-
-  <div class="page-shell">
-    <header class="topbar">
-      <div class="topbar-inner">
-        <a class="logo" href="../index.html" aria-label="ScienceXplor home">
-          <span class="logo-mark" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
-              <circle cx="16" cy="16" r="3.4" fill="#f5a623"/>
-              <ellipse cx="16" cy="16" rx="12" ry="5" stroke="#38bdf8" stroke-width="1.8" transform="rotate(-28 16 16)"/>
-              <ellipse cx="16" cy="16" rx="12" ry="5" stroke="#e2e8f0" stroke-width="1.2" stroke-opacity="0.5" transform="rotate(34 16 16)"/>
-              <circle cx="25.8" cy="10.8" r="2" fill="#67e8f9"/>
-            </svg>
-          </span>
-          <span>ScienceXplor</span>
-        </a>
-
-        <nav class="nav" aria-label="Primary navigation">
-          <a href="../index.html#topics">All Topics</a>
-          <a href="../index.html#about">About</a>
-        </nav>
-
-        <div class="topbar-actions">
-          <a class="btn-primary" href="../index.html#topics">&larr; Back to Catalog</a>
-          <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-              <line x1="4" y1="7" x2="20" y2="7"/>
-              <line x1="4" y1="12" x2="20" y2="12"/>
-              <line x1="4" y1="17" x2="20" y2="17"/>
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
-        <a href="../index.html">Home</a>
-        <a href="../index.html#topics">All Topics</a>
-        <a href="../index.html#about">About ScienceXplor</a>
-      </nav>
-    </header>
-
-    <main id="main-content" class="topic-main">
-      <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="../index.html">Home</a>
-        <span aria-hidden="true">/</span>
-        <a href="../index.html#topics">Earth &amp; Life</a>
-        <span aria-hidden="true">/</span>
-        <span aria-current="page">Photosynthesis</span>
-      </nav>
-
-      <section class="topic-hero" aria-labelledby="topic-heading">
-        <div>
-          <div class="topic-eyebrow-row">
-            <span class="discipline-tag discipline-tag--earth">Module 03 &middot; Earth &amp; Life</span>
-            <span class="read-time">6 min read</span>
-          </div>
-          <h1 id="topic-heading" class="topic-title">Photosynthesis</h1>
-          <p class="topic-summary">The biochemical cornerstone of life on Earth: plants, algae, and cyanobacteria harness sunlight inside chloroplasts to convert carbon dioxide and water into energy-rich glucose while releasing breathable oxygen.</p>
-        </div>
-
-        <figure class="topic-hero-media">
-          <img src="../assets/images/photosynthesis.webp" alt="Macro photograph of a vibrant green leaf backlit by golden sunlight revealing translucent veins and fresh water droplets" width="1152" height="864" loading="eager" decoding="async" />
-        </figure>
-      </section>
-
-      <section class="topic-stats" aria-label="Key scientific measurements">
-          <div class="stat-card">
-            <span class="stat-label">Peak Absorption</span>
-            <span class="stat-value">430 / 660 nm</span>
-            <span class="stat-detail">blue &amp; red wavelengths</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-label">Annual Carbon Capture</span>
-            <span class="stat-value">~120 Gt</span>
-            <span class="stat-detail">terrestrial gross fixation</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-label">Primary Pigment</span>
-            <span class="stat-value">Chlorophyll a</span>
-            <span class="stat-detail">reflects green light</span>
-          </div>
-      </section>
-
-      <section class="formula-banner" aria-label="Core scientific principle">
-        <div class="formula-meta">
-          <p class="formula-label">Overall Balanced Equation</p>
-          <p class="formula-note">Photon energy (hν) drives the synthesis of glucose and molecular oxygen inside chloroplasts.</p>
-        </div>
-        <div class="formula-expr">6CO₂ + 6H₂O + hν → C₆H₁₂O₆ + 6O₂</div>
-      </section>
-
-      <section aria-labelledby="concepts-heading">
-        <h2 id="concepts-heading" class="section-heading">Core Concepts</h2>
-        <p class="section-sub">Essential principles and mechanisms behind Photosynthesis.</p>
-        <div class="concepts-grid">
-          <article class="concept-card">
-            <span class="concept-num">01</span>
-            <h3>Light-Dependent Reactions</h3>
-            <p>Inside thylakoid membranes, chlorophyll absorbs blue and red photons, exciting electrons to higher energy states. Water molecules split to replace those electrons, releasing O₂ gas while generating ATP and NADPH energy carriers.</p>
-          </article>
-          <article class="concept-card">
-            <span class="concept-num">02</span>
-            <h3>The Calvin Cycle (Carbon Fixation)</h3>
-            <p>In the fluid stroma of the chloroplast, the enzyme RuBisCO attaches atmospheric CO₂ to a five-carbon sugar. Using ATP and NADPH, the cycle assembles three-carbon sugars that plants convert into glucose, starch, and cellulose.</p>
-          </article>
-          <article class="concept-card">
-            <span class="concept-num">03</span>
-            <h3>Why Leaves Appear Green</h3>
-            <p>Chlorophyll strongly absorbs red and violet-blue light but reflects wavelengths near 550 nm in the green spectrum. In autumn, chlorophyll breaks down, revealing golden carotenoids and crimson anthocyanins beneath.</p>
-          </article>
-          <article class="concept-card">
-            <span class="concept-num">04</span>
-            <h3>Global Atmospheric Engine</h3>
-            <p>Roughly half of Earth’s oxygen production originates from marine phytoplankton, not land forests alone. Together, photosynthetic organisms anchor food webs and regulate planetary carbon balance.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="quiz-section" aria-labelledby="quiz-heading">
-        <div class="quiz-header">
-          <div>
-            <h2 id="quiz-heading" class="section-heading">Knowledge Check</h2>
-            <p class="section-sub">Test your understanding with instant feedback.</p>
-          </div>
-          <span id="quiz-status" class="quiz-status" aria-live="polite">0 / 3 answered</span>
-        </div>
-
-        <div id="quiz-list" class="quiz-list"></div>
-
-        <div class="quiz-footer">
-          <p id="quiz-score" class="quiz-score" aria-live="polite">Answer all 3 questions to record module progress.</p>
-          <button id="quiz-retry" class="ctrl-btn" type="button">Reset quiz</button>
-        </div>
-      </section>
-
-      <nav class="module-pager" aria-label="Adjacent science modules">
-        <a class="pager-link" href="./water-cycle.html">
-          <span class="pager-dir">&larr; Previous Module (02)</span>
-          <span class="pager-title">Water Cycle</span>
-        </a>
-        <a class="pager-link pager-link--next" href="./human-body.html">
-          <span class="pager-dir">Next Module (04) &rarr;</span>
-          <span class="pager-title">Human Body</span>
-        </a>
-      </nav>
-    </main>
-
-    <footer>
-      <div class="footer-inner">
-        <span>&copy; 2026 ScienceXplor &middot; Visual Science Exploration Platform</span>
-        <div class="footer-links">
-          <a href="../index.html#topics">All Modules</a>
-          <a href="../index.html#about">About</a>
-          <a href="#main-content">Back to top &uarr;</a>
-        </div>
-      </div>
-    </footer>
+  <div id="loader-overlay" class="loader-overlay" role="status" aria-live="polite">
+    <div class="loader-ring" aria-hidden="true"></div>
+    <p class="loader-title">Entering Botanical 3D Lab</p>
+    <p class="loader-sub">Loading CC0 plant model &amp; PubChem molecules…</p>
   </div>
 
-  <script src="../assets/js/topics-data.js" defer></script>
-  <script src="../assets/js/topic-page.js" defer></script>
+  <div id="photo-canvas" class="stage-canvas" role="img" aria-label="Interactive 3D Photosynthesis laboratory showing a living plant, leaf cross-section, chloroplast organelle, and real PubChem 3D molecules"></div>
+  <div id="labels-layer" class="labels-layer" aria-label="Interactive plant structure markers"></div>
+
+  <header class="hud-topbar">
+    <div class="brand-group">
+      <a class="back-link" href="../index.html#topics">&larr; ScienceXplor</a>
+      <h1 class="brand-title">Photosynthesis <span>3D Lab</span></h1>
+    </div>
+
+    <div class="view-switch" role="group" aria-label="3D exploration scale">
+      <button type="button" class="nav-tab is-active" data-view="plant" aria-pressed="true">Whole Plant</button>
+      <button type="button" class="nav-tab" data-view="leaf" aria-pressed="false">Leaf Cutaway</button>
+      <button type="button" class="nav-tab" data-view="chloroplast" aria-pressed="false">Chloroplast</button>
+      <button type="button" class="nav-tab" data-view="molecules" aria-pressed="false">3D Molecules</button>
+    </div>
+
+    <nav class="hud-nav" aria-label="Learning tools">
+      <button type="button" class="nav-tab" data-nav="stages" aria-pressed="false">Stages</button>
+      <button type="button" class="nav-tab nav-tab--accent" data-nav="lab" aria-pressed="false">Experiment Lab</button>
+      <button type="button" class="nav-tab" data-nav="facts" aria-pressed="false">Facts</button>
+      <button type="button" class="nav-tab" data-nav="glossary" aria-pressed="false">Glossary</button>
+      <button type="button" class="nav-tab" data-nav="quiz" aria-pressed="false">Quiz</button>
+      <button type="button" class="nav-tab" data-nav="credits" aria-pressed="false">Credits</button>
+    </nav>
+  </header>
+
+  <div id="equation-bar" class="equation-bar" role="region" aria-label="Interactive balanced photosynthesis equation"></div>
+  <div id="molecule-bar" class="molecule-bar" role="group" aria-label="Choose molecule" hidden></div>
+
+  <div id="tour-bar" class="tour-bar" hidden aria-live="polite">
+    <button id="tour-prev" type="button" class="dock-btn">&larr; Prev</button>
+    <span id="tour-label" class="tour-label">1/6</span>
+    <button id="tour-next" type="button" class="dock-btn dock-btn--primary">Next &rarr;</button>
+    <button id="tour-exit" type="button" class="dock-btn">Exit</button>
+  </div>
+
+  <aside id="inspector" class="inspector" hidden aria-label="Selected structure details">
+    <div class="insp-head">
+      <div>
+        <p id="insp-kicker" class="insp-kicker"></p>
+        <h2 id="insp-title" class="insp-title"></h2>
+      </div>
+      <button id="insp-close" type="button" class="icon-btn" aria-label="Close inspector">&times;</button>
+    </div>
+    <div id="insp-body" class="insp-body"></div>
+  </aside>
+
+  <div class="control-dock" role="toolbar" aria-label="Simulation controls">
+    <button id="ctrl-play" type="button" class="dock-btn dock-btn--primary" aria-pressed="false">Pause</button>
+    <button id="btn-tour" type="button" class="dock-btn dock-btn--accent">Guided Tour</button>
+    <button id="ctrl-labels" type="button" class="dock-btn is-active" aria-pressed="true">Labels</button>
+    <button id="ctrl-reset" type="button" class="dock-btn">Reset View</button>
+  </div>
+
+  <div id="modal-overlay" class="modal-overlay" hidden>
+    <section class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <h2 id="modal-title">Details</h2>
+        <button id="modal-close" type="button" class="icon-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </section>
+  </div>
+
+  <div id="fallback-banner" class="fallback-banner" role="alert" hidden>
+    <h2>WebGL Unavailable</h2>
+    <p>Use the top navigation buttons (Stages, Experiment Lab, Facts, Glossary, Quiz) to explore Photosynthesis without 3D WebGL.</p>
+  </div>
+
+  <script type="module" src="../assets/photosynthesis/js/ui/app.js"></script>
 </body>
 </html>
