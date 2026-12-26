@@ -3,183 +3,84 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' blob:; form-action 'self'; object-src 'none'; base-uri 'self';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <title>Gravity &amp; Motion — ScienceXplor</title>
-  <meta name="description" content="From apples falling on Earth to galaxies spiraling across billions of light-years, classical mechanics and general relativity explain how forces shape trajectories and how mass bends the very fabric of spacetime." />
-  <meta property="og:title" content="Gravity &amp; Motion — ScienceXplor" />
-  <meta property="og:description" content="Inertia, acceleration, orbits, and curved spacetime" />
-  <meta property="og:type" content="article" />
-  <meta name="theme-color" content="#070d18" />
+  <title>Interactive 3D Gravity &amp; Motion Physics Lab — ScienceXplor</title>
+  <meta name="description" content="Experiment with Newton's laws, universal gravitation, free fall with air resistance, projectile motion, orbital mechanics with the NASA ISS model, friction, inclined planes, and pendulums in a real-time 3D physics lab." />
+  <meta name="theme-color" content="#0b1322" />
   <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css" />
-  <link rel="stylesheet" href="../assets/css/topic.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/gravity-motion/css/gravity-motion.css" />
 </head>
 <body data-topic-id="gravity-motion">
-  <a class="skip-link" href="#main-content">Skip to main content</a>
-  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
-
-  <div class="page-shell">
-    <header class="topbar">
-      <div class="topbar-inner">
-        <a class="logo" href="../index.html" aria-label="ScienceXplor home">
-          <span class="logo-mark" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
-              <circle cx="16" cy="16" r="3.4" fill="#f5a623"/>
-              <ellipse cx="16" cy="16" rx="12" ry="5" stroke="#38bdf8" stroke-width="1.8" transform="rotate(-28 16 16)"/>
-              <ellipse cx="16" cy="16" rx="12" ry="5" stroke="#e2e8f0" stroke-width="1.2" stroke-opacity="0.5" transform="rotate(34 16 16)"/>
-              <circle cx="25.8" cy="10.8" r="2" fill="#67e8f9"/>
-            </svg>
-          </span>
-          <span>ScienceXplor</span>
-        </a>
-
-        <nav class="nav" aria-label="Primary navigation">
-          <a href="../index.html#topics">All Topics</a>
-          <a href="../index.html#about">About</a>
-        </nav>
-
-        <div class="topbar-actions">
-          <a class="btn-primary" href="../index.html#topics">&larr; Back to Catalog</a>
-          <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-              <line x1="4" y1="7" x2="20" y2="7"/>
-              <line x1="4" y1="12" x2="20" y2="12"/>
-              <line x1="4" y1="17" x2="20" y2="17"/>
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
-        <a href="../index.html">Home</a>
-        <a href="../index.html#topics">All Topics</a>
-        <a href="../index.html#about">About ScienceXplor</a>
-      </nav>
-    </header>
-
-    <main id="main-content" class="topic-main">
-      <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="../index.html">Home</a>
-        <span aria-hidden="true">/</span>
-        <a href="../index.html#topics">Space &amp; Physics</a>
-        <span aria-hidden="true">/</span>
-        <span aria-current="page">Gravity &amp; Motion</span>
-      </nav>
-
-      <section class="topic-hero" aria-labelledby="topic-heading">
-        <div>
-          <div class="topic-eyebrow-row">
-            <span class="discipline-tag discipline-tag--space">Module 07 &middot; Space &amp; Physics</span>
-            <span class="read-time">6 min read</span>
-          </div>
-          <h1 id="topic-heading" class="topic-title">Gravity &amp; Motion</h1>
-          <p class="topic-summary">From apples falling on Earth to galaxies spiraling across billions of light-years, classical mechanics and general relativity explain how forces shape trajectories and how mass bends the very fabric of spacetime.</p>
-        </div>
-
-        <figure class="topic-hero-media">
-          <img src="../assets/images/gravity-motion.webp" alt="Rocky golden-lit planet curving translucent blue spacetime contours with a silver moon following a golden orbital trajectory" width="1152" height="864" loading="eager" decoding="async" />
-        </figure>
-      </section>
-
-      <section class="topic-stats" aria-label="Key scientific measurements">
-          <div class="stat-card">
-            <span class="stat-label">Surface Gravity (Earth)</span>
-            <span class="stat-value">9.81 m/s²</span>
-            <span class="stat-detail">standard free-fall accel.</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-label">Escape Velocity</span>
-            <span class="stat-value">11.2 km/s</span>
-            <span class="stat-detail">to leave Earth’s gravity well</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-label">LEO Orbital Speed</span>
-            <span class="stat-value">7.66 km/s</span>
-            <span class="stat-detail">~27,600 km/h (ISS altitude)</span>
-          </div>
-      </section>
-
-      <section class="formula-banner" aria-label="Core scientific principle">
-        <div class="formula-meta">
-          <p class="formula-label">Newton’s Universal Gravitation</p>
-          <p class="formula-note">Gravitational attraction rises with both masses and weakens with the square of center-to-center distance (r).</p>
-        </div>
-        <div class="formula-expr">F = G · (m₁ · m₂) / r²</div>
-      </section>
-
-      <section aria-labelledby="concepts-heading">
-        <h2 id="concepts-heading" class="section-heading">Core Concepts</h2>
-        <p class="section-sub">Essential principles and mechanisms behind Gravity &amp; Motion.</p>
-        <div class="concepts-grid">
-          <article class="concept-card">
-            <span class="concept-num">01</span>
-            <h3>Newton’s Three Laws of Motion</h3>
-            <p>Objects resist velocity changes through inertia unless acted on by a net force; acceleration scales with F = ma; and every action generates an equal, opposite reaction—the principle powering rocket propulsion.</p>
-          </article>
-          <article class="concept-card">
-            <span class="concept-num">02</span>
-            <h3>Orbits as Continuous Free Fall</h3>
-            <p>A satellite in orbit falls continuously toward Earth under gravity, yet moves sideways so fast that Earth’s spherical horizon curves away beneath it at the exact same rate—creating a perpetual curved path.</p>
-          </article>
-          <article class="concept-card">
-            <span class="concept-num">03</span>
-            <h3>Inverse-Square Law</h3>
-            <p>Gravity weakens quadratically with distance: moving twice as far from a planet’s center reduces gravitational pull to one quarter. Still, gravity has infinite reach, sculpting galaxy clusters.</p>
-          </article>
-          <article class="concept-card">
-            <span class="concept-num">04</span>
-            <h3>Einstein’s Curved Spacetime</h3>
-            <p>General relativity reveals that mass and energy warp the geometry of space and time. Light bends around massive stars (gravitational lensing) and clocks tick slightly slower deeper inside strong gravity wells.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="quiz-section" aria-labelledby="quiz-heading">
-        <div class="quiz-header">
-          <div>
-            <h2 id="quiz-heading" class="section-heading">Knowledge Check</h2>
-            <p class="section-sub">Test your understanding with instant feedback.</p>
-          </div>
-          <span id="quiz-status" class="quiz-status" aria-live="polite">0 / 3 answered</span>
-        </div>
-
-        <div id="quiz-list" class="quiz-list"></div>
-
-        <div class="quiz-footer">
-          <p id="quiz-score" class="quiz-score" aria-live="polite">Answer all 3 questions to record module progress.</p>
-          <button id="quiz-retry" class="ctrl-btn" type="button">Reset quiz</button>
-        </div>
-      </section>
-
-      <nav class="module-pager" aria-label="Adjacent science modules">
-        <a class="pager-link" href="./electricity-circuits.html">
-          <span class="pager-dir">&larr; Previous Module (06)</span>
-          <span class="pager-title">Electricity &amp; Circuits</span>
-        </a>
-        <a class="pager-link pager-link--next" href="./volcanoes-earth.html">
-          <span class="pager-dir">Next Module (08) &rarr;</span>
-          <span class="pager-title">Volcanoes &amp; Earth</span>
-        </a>
-      </nav>
-    </main>
-
-    <footer>
-      <div class="footer-inner">
-        <span>&copy; 2026 ScienceXplor &middot; Visual Science Exploration Platform</span>
-        <div class="footer-links">
-          <a href="../index.html#topics">All Modules</a>
-          <a href="../index.html#about">About</a>
-          <a href="#main-content">Back to top &uarr;</a>
-        </div>
-      </div>
-    </footer>
+  <div id="loader-overlay" class="loader-overlay" role="status" aria-live="polite">
+    <div class="loader-ring" aria-hidden="true"></div>
+    <p class="loader-title">Initializing Physics Lab</p>
+    <p class="loader-sub">Loading CC0 lab props &amp; NASA ISS model…</p>
   </div>
 
-  <script src="../assets/js/topics-data.js" defer></script>
-  <script src="../assets/js/topic-page.js" defer></script>
+  <div id="physics-canvas" class="stage-canvas" role="img" aria-label="Interactive 3D physics laboratory for experimenting with gravity, forces, motion, projectiles, orbits, and pendulums"></div>
+
+  <header class="hud-topbar">
+    <div class="brand-group">
+      <a class="back-link" href="../index.html#topics">&larr; ScienceXplor</a>
+      <h1 class="brand-title">Gravity &amp; Motion <span>3D Lab</span></h1>
+    </div>
+
+    <nav class="hud-nav" aria-label="Physics reference panels">
+      <button type="button" class="nav-tab nav-tab--accent" data-nav="planets" aria-pressed="false">Planet Gravity Table</button>
+      <button type="button" class="nav-tab" data-nav="facts" aria-pressed="false">Hidden Facts</button>
+      <button type="button" class="nav-tab" data-nav="glossary" aria-pressed="false">Glossary</button>
+      <button type="button" class="nav-tab" data-nav="quiz" aria-pressed="false">Quiz</button>
+      <button type="button" class="nav-tab" data-nav="credits" aria-pressed="false">Credits</button>
+    </nav>
+  </header>
+
+  <nav id="exp-list" class="exp-rail" aria-label="Physics experiments"></nav>
+
+  <aside class="lab-panel" aria-label="Active experiment controls and telemetry">
+    <p id="exp-formula" class="lab-formula">F = G · (m₁ · m₂) / r²</p>
+    <h2 id="exp-title" class="lab-title">Universal Gravitation</h2>
+    <p id="exp-summary" class="lab-summary"></p>
+
+    <div id="param-host" class="param-host"></div>
+
+    <div id="telemetry-host" class="telemetry-host"></div>
+
+    <canvas id="telemetry-graph" class="telemetry-graph" width="320" height="110" role="img" aria-label="Live position, velocity, and acceleration graph"></canvas>
+
+    <p id="exp-note" class="lab-note"></p>
+  </aside>
+
+  <div class="control-dock" role="toolbar" aria-label="Simulation playback controls">
+    <button id="ctrl-play" type="button" class="dock-btn dock-btn--primary" aria-pressed="false">Pause</button>
+    <button id="ctrl-step" type="button" class="dock-btn">Step +</button>
+    <select id="ctrl-speed" class="lab-select" aria-label="Simulation speed">
+      <option value="0.25">0.25&times;</option>
+      <option value="0.5">0.5&times;</option>
+      <option value="1" selected>1.0&times;</option>
+      <option value="2">2.0&times;</option>
+    </select>
+    <button id="ctrl-reset" type="button" class="dock-btn">Reset</button>
+  </div>
+
+  <div id="modal-overlay" class="modal-overlay" hidden>
+    <section class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <h2 id="modal-title">Details</h2>
+        <button id="modal-close" type="button" class="icon-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </section>
+  </div>
+
+  <div id="fallback-banner" class="fallback-banner" role="alert" hidden>
+    <h2>WebGL Unavailable</h2>
+    <p>Use the top reference panels (Planet Gravity Table, Facts, Glossary, Quiz) to explore Gravity &amp; Motion.</p>
+  </div>
+
+  <script type="module" src="../assets/gravity-motion/js/ui/app.js"></script>
 </body>
 </html>
