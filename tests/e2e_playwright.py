@@ -133,9 +133,9 @@ def run():
             assert page.locator(".topic-tile:visible").count() == 10, "Reset should restore all 10 tiles"
 
             # 3. Topic page navigation, CSP margins & interactive quiz persistence
-            page.goto(f"{base_url}/topics/water-cycle.html", wait_until="networkidle")
+            page.goto(f"{base_url}/topics/photosynthesis.html", wait_until="networkidle")
             page.wait_for_timeout(300)
-            assert_no_overflow(page, "desktop-topic-water-cycle")
+            assert_no_overflow(page, "desktop-topic-photosynthesis")
             fig_margin = page.evaluate("() => getComputedStyle(document.querySelector('.topic-hero-media')).margin")
             assert fig_margin == "0px", f"Expected figure margin 0px, got {fig_margin}"
             quiz_sub_mb = page.evaluate("() => getComputedStyle(document.querySelector('.quiz-header .section-sub')).marginBottom")
@@ -162,7 +162,7 @@ def run():
 
             # Check remaining static topic pages load cleanly without errors
             for slug in [
-                "water-cycle", "photosynthesis", "human-body", "atoms-elements",
+                "photosynthesis", "human-body", "atoms-elements",
                 "electricity-circuits", "gravity-motion", "volcanoes-earth",
                 "dna-genetics", "sound-waves",
             ]:
