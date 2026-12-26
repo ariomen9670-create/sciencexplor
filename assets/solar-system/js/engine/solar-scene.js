@@ -86,6 +86,8 @@ function createFresnelGlow(radius, colorHex, power = 3.2, intensity = 0.72, side
           ? pow(ndv, uPower) * uIntensity
           : pow(1.0 - ndv, uPower) * uIntensity;
         gl_FragColor = vec4(uColor, clamp(glow, 0.0, 1.0));
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
       }
     `,
     transparent: true,
@@ -402,6 +404,8 @@ export function createSolarSystemScene({
               float nightFactor = smoothstep(0.18, -0.25, dot(normalize(vWorldNormal), sunDir));
               vec3 lights = texture2D(uNightMap, vUv).rgb;
               gl_FragColor = vec4(lights * 1.15, nightFactor * (lights.r * 0.9 + 0.05));
+              #include <tonemapping_fragment>
+              #include <colorspace_fragment>
             }
           `,
           transparent: true,

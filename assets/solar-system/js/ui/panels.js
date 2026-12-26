@@ -48,14 +48,14 @@ function makeSourceLink(url, label) {
   return a;
 }
 
-export function renderBodyInspector({ body, bodyEl, headKicker, headTitle, headSub, onSelectMoon, onOpenDistances }) {
+export function renderBodyInspector({ body, bodyEl, headKicker, headTitle, headSub, onSelectMoon, onOpenDistances, onOpenCompareSizes }) {
   headKicker.textContent = body.kind === 'star' ? 'Star · Origin of System' : `Planet #${body.order} · ${body.classification}`;
   headTitle.textContent = body.name;
   headSub.textContent = body.tagline;
   bodyEl.textContent = '';
 
   const grid = el('div', 'metrics-2col');
-  addMiniStat(grid, 'Actual Diameter', `${body.diameterKm.toLocaleString('en-US')} km`);
+  addMiniStat(grid, 'Mean Diameter', `${body.diameterKm.toLocaleString('en-US')} km`);
   addMiniStat(grid, 'Distance from Sun', body.distanceKm === 0 ? '0 km (Center)' : `${body.distanceAU.toFixed(3)} AU (${formatKm(body.distanceKm)})`);
   addMiniStat(grid, 'Light Travel Time', body.distanceKm === 0 ? '0 s' : formatLightTime(body.distanceKm));
   addMiniStat(grid, 'Orbital Period', body.orbitalPeriodLabel);
@@ -71,11 +71,21 @@ export function renderBodyInspector({ body, bodyEl, headKicker, headTitle, headS
   addTextBlock(bodyEl, 'Atmosphere', body.atmosphere);
   addTextBlock(bodyEl, 'Composition & Structure', body.composition);
 
-  if (body.kind === 'planet') {
-    const compareBtn = el('button', 'dock-btn dock-btn--primary', `Compare ${body.name}’s distance →`);
+  const actionRow = el('div', 'inspector-actions');
+  if (body.kind === 'planet' && onOpenDistances) {
+    const compareBtn = el('button', 'dock-btn dock-btn--primary', `Compare distance →`);
     compareBtn.type = 'button';
     compareBtn.addEventListener('click', () => onOpenDistances(body.id));
-    bodyEl.appendChild(compareBtn);
+    actionRow.appendChild(compareBtn);
+  }
+  if (onOpenCompareSizes) {
+    const sizeBtn = el('button', 'dock-btn', `Compare size →`);
+    sizeBtn.type = 'button';
+    sizeBtn.addEventListener('click', () => onOpenCompareSizes(body.id));
+    actionRow.appendChild(sizeBtn);
+  }
+  if (actionRow.childElementCount > 0) {
+    bodyEl.appendChild(actionRow);
   }
 
   if (body.moons && body.moons.length > 0) {

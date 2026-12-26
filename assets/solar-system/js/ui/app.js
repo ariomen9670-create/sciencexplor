@@ -16,6 +16,7 @@ import {
   renderCreditsPanel,
   renderQuizModal,
 } from './panels.js';
+import { renderCompareSizesPanel } from './compare-sizes.js';
 
 const STORAGE_KEY = 'sciencexplor_completed_modules_v1';
 
@@ -105,22 +106,32 @@ function syncHeroBadge() {
   heroBadge.hidden = !inspectorEl.hidden || !modalOverlay.hidden;
 }
 
+function restoreFocusSafely(el, fallbackSelector) {
+  if (el && el.isConnected && el.offsetParent !== null && typeof el.focus === 'function') {
+    el.focus();
+    return;
+  }
+  const fb = fallbackSelector ? document.querySelector(fallbackSelector) : null;
+  if (fb && typeof fb.focus === 'function') fb.focus();
+}
+
 function closeInspector(restoreFocus = false) {
   disposeActiveViewer();
   inspectorEl.hidden = true;
   syncHeroBadge();
-  if (restoreFocus && lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
-    lastTriggerEl.focus();
+  if (restoreFocus) {
+    restoreFocusSafely(lastTriggerEl, '.nav-tab[data-nav="overview"]');
     lastTriggerEl = null;
   }
 }
 
 function closeModal(restoreFocus = false) {
+  const prevKey = navTabs.find((b) => b.classList.contains('is-active'))?.getAttribute('data-nav') || 'overview';
   modalOverlay.hidden = true;
   setActiveNav('overview');
   syncHeroBadge();
-  if (restoreFocus && lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
-    lastTriggerEl.focus();
+  if (restoreFocus) {
+    restoreFocusSafely(lastTriggerEl, `.nav-tab[data-nav="${prevKey}"]`);
     lastTriggerEl = null;
   }
 }
@@ -183,6 +194,18 @@ function openModal(key, extraArg) {
     modalTitle.textContent = 'Actual Planetary Distances';
     modalSub.textContent = 'Compare real AU, kilometers, and light travel times between any two worlds.';
     renderDistancesPanel(modalBody, extraArg || 'earth', extraArg === 'mars' ? 'jupiter' : 'mars');
+  } else if (key === 'compare') {
+    modalKicker.textContent = 'Proportional Scale Lab';
+    modalTitle.textContent = 'Compare Celestial Body Sizes';
+    modalSub.textContent = 'Side-by-side and full lineup views using one shared linear mean-diameter scale (NASA/JPL).';
+    renderCompareSizesPanel(modalBody, {
+      initialA: extraArg || 'earth',
+      initialB: extraArg === 'jupiter' ? 'saturn' : 'jupiter',
+      onInspectBody: (bodyKind, bodyId) => {
+        closeModal(false);
+        selectEntity(bodyKind, bodyId);
+      },
+    });
   } else if (key === 'facts') {
     modalKicker.textContent = 'Curated Astronomy Archive';
     modalTitle.textContent = 'Hidden Facts & Discoveries';
@@ -226,6 +249,7 @@ function selectEntity(kind, id) {
       headSub: inspectorSub,
       onSelectMoon: (moonId) => selectEntity('moon', moonId),
       onOpenDistances: (planetId) => openModal('distances', planetId),
+      onOpenCompareSizes: (bodyId) => openModal('compare', bodyId),
     });
   } else if (kind === 'moon') {
     const moon = getMoonById(id);
@@ -440,6 +464,26 @@ bindLayerToggle(toggleMoonsBtn, (v) => sceneApi && sceneApi.setMoonsVisible(v));
 bindLayerToggle(toggleProbesBtn, (v) => sceneApi && sceneApi.setSpacecraftVisible(v));
 
 document.addEventListener('keydown', (e) => {
+  if (e.key === 'Tab' && !modalOverlay.hidden) {
+    const focusables = Array.from(
+      modalOverlay.querySelectorAll('a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])')
+    ).filter((node) => node.offsetParent !== null);
+    if (focusables.length > 0) {
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (!modalOverlay.contains(document.activeElement)) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+      } else if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+    return;
+  }
   if (e.key === 'Escape') {
     if (searchResults && !searchResults.hidden) {
       searchResults.hidden = true;

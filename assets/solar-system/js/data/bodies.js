@@ -17,6 +17,7 @@ function deepFreeze(value) {
 export const DATA_AS_OF = 'December 2026';
 export const LIGHT_SPEED_KM_S = 299792.458;
 export const KM_PER_AU = 149597870.7;
+export const DIAMETER_CONVENTION = 'Mean diameter (NASA/JPL Planetary Fact Sheets; Saturn excludes rings)';
 
 export const SUN = deepFreeze({
   id: 'sun',
@@ -625,7 +626,8 @@ export const PLANETS = deepFreeze([
     kind: 'planet',
     classification: 'Ice Giant',
     tagline: 'Supersonic azure ice giant on the Solar System’s outer frontier',
-    diameterKm: 49528,
+    diameterKm: 49244,
+    equatorialDiameterKm: 49528,
     distanceKm: 4495060000,
     distanceAU: 30.047,
     perihelionAU: 29.81,
