@@ -3,183 +3,134 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' blob:; form-action 'self'; object-src 'none'; base-uri 'self';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <title>Water Cycle — ScienceXplor</title>
-  <meta name="description" content="Earth’s continuous closed hydrologic engine powered by solar energy and gravity. Water shifts seamlessly between liquid, vapor, and ice across oceans, skies, glaciers, rivers, and underground aquifers." />
-  <meta property="og:title" content="Water Cycle — ScienceXplor" />
-  <meta property="og:description" content="Evaporation, cloud formation, precipitation, and runoff" />
+  <title>Interactive 2D + 3D Water Cycle — ScienceXplor</title>
+  <meta name="description" content="Explore evaporation, transpiration, condensation, precipitation, runoff, infiltration, groundwater, and water collection inside an interactive 3D cutaway watershed diorama and animated 2D scientific cross-section." />
+  <meta property="og:title" content="Interactive 2D + 3D Water Cycle — ScienceXplor" />
+  <meta property="og:description" content="Animated 3D cutaway watershed diorama + 2D USGS cross-section with real CC BY 4.0 models, guided tour, and H₂O molecule viewer." />
   <meta property="og:type" content="article" />
-  <meta name="theme-color" content="#070d18" />
+  <meta name="theme-color" content="#4b94ce" />
   <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css" />
-  <link rel="stylesheet" href="../assets/css/topic.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/water-cycle/css/water-cycle.css" />
 </head>
 <body data-topic-id="water-cycle">
-  <a class="skip-link" href="#main-content">Skip to main content</a>
-  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
-
-  <div class="page-shell">
-    <header class="topbar">
-      <div class="topbar-inner">
-        <a class="logo" href="../index.html" aria-label="ScienceXplor home">
-          <span class="logo-mark" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
-              <circle cx="16" cy="16" r="3.4" fill="#f5a623"/>
-              <ellipse cx="16" cy="16" rx="12" ry="5" stroke="#38bdf8" stroke-width="1.8" transform="rotate(-28 16 16)"/>
-              <ellipse cx="16" cy="16" rx="12" ry="5" stroke="#e2e8f0" stroke-width="1.2" stroke-opacity="0.5" transform="rotate(34 16 16)"/>
-              <circle cx="25.8" cy="10.8" r="2" fill="#67e8f9"/>
-            </svg>
-          </span>
-          <span>ScienceXplor</span>
-        </a>
-
-        <nav class="nav" aria-label="Primary navigation">
-          <a href="../index.html#topics">All Topics</a>
-          <a href="../index.html#about">About</a>
-        </nav>
-
-        <div class="topbar-actions">
-          <a class="btn-primary" href="../index.html#topics">&larr; Back to Catalog</a>
-          <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-              <line x1="4" y1="7" x2="20" y2="7"/>
-              <line x1="4" y1="12" x2="20" y2="12"/>
-              <line x1="4" y1="17" x2="20" y2="17"/>
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
-        <a href="../index.html">Home</a>
-        <a href="../index.html#topics">All Topics</a>
-        <a href="../index.html#about">About ScienceXplor</a>
-      </nav>
-    </header>
-
-    <main id="main-content" class="topic-main">
-      <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="../index.html">Home</a>
-        <span aria-hidden="true">/</span>
-        <a href="../index.html#topics">Earth &amp; Life</a>
-        <span aria-hidden="true">/</span>
-        <span aria-current="page">Water Cycle</span>
-      </nav>
-
-      <section class="topic-hero" aria-labelledby="topic-heading">
-        <div>
-          <div class="topic-eyebrow-row">
-            <span class="discipline-tag discipline-tag--earth">Module 02 &middot; Earth &amp; Life</span>
-            <span class="read-time">5 min read</span>
-          </div>
-          <h1 id="topic-heading" class="topic-title">Water Cycle</h1>
-          <p class="topic-summary">Earth’s continuous closed hydrologic engine powered by solar energy and gravity. Water shifts seamlessly between liquid, vapor, and ice across oceans, skies, glaciers, rivers, and underground aquifers.</p>
-        </div>
-
-        <figure class="topic-hero-media">
-          <img src="../assets/images/water-cycle.webp" alt="Sunlit ocean evaporation mist rising toward cumulus storm clouds, rain falling on emerald mountains, and a river returning to the sea" width="1152" height="864" loading="eager" decoding="async" />
-        </figure>
-      </section>
-
-      <section class="topic-stats" aria-label="Key scientific measurements">
-          <div class="stat-card">
-            <span class="stat-label">Ocean Reservoir</span>
-            <span class="stat-value">96.5%</span>
-            <span class="stat-detail">of all water on Earth</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-label">Accessible Freshwater</span>
-            <span class="stat-value">&lt; 1%</span>
-            <span class="stat-detail">in rivers, lakes &amp; soil</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-label">Atmospheric Residence</span>
-            <span class="stat-value">~9 days</span>
-            <span class="stat-detail">average vapor turnover</span>
-          </div>
-      </section>
-
-      <section class="formula-banner" aria-label="Core scientific principle">
-        <div class="formula-meta">
-          <p class="formula-label">Watershed Water Balance</p>
-          <p class="formula-note">Precipitation (P) equals evapotranspiration (ET), surface and subsurface runoff (R), and change in storage (ΔS).</p>
-        </div>
-        <div class="formula-expr">P = ET + R + ΔS</div>
-      </section>
-
-      <section aria-labelledby="concepts-heading">
-        <h2 id="concepts-heading" class="section-heading">Core Concepts</h2>
-        <p class="section-sub">Essential principles and mechanisms behind Water Cycle.</p>
-        <div class="concepts-grid">
-          <article class="concept-card">
-            <span class="concept-num">01</span>
-            <h3>Evaporation &amp; Transpiration</h3>
-            <p>Solar radiation breaks hydrogen bonds at ocean, lake, and soil surfaces, lifting water vapor upward. Plants release additional vapor through microscopic leaf pores called stomata in a process known as transpiration.</p>
-          </article>
-          <article class="concept-card">
-            <span class="concept-num">02</span>
-            <h3>Condensation &amp; Cloud Formation</h3>
-            <p>As moist air rises, atmospheric pressure drops and the air cools below its dew point. Vapor condenses around tiny aerosols—dust, sea salt, or pollen—forming clouds of suspended droplets and ice crystals.</p>
-          </article>
-          <article class="concept-card">
-            <span class="concept-num">03</span>
-            <h3>Precipitation &amp; Phase Energy</h3>
-            <p>When droplets collide and grow heavy enough to overcome updrafts, gravity returns them as rain, snow, sleet, or hail. Latent heat released during condensation helps drive weather systems and tropical storms.</p>
-          </article>
-          <article class="concept-card">
-            <span class="concept-num">04</span>
-            <h3>Infiltration, Aquifers &amp; Runoff</h3>
-            <p>Fallen water either flows downhill through rivers back to the ocean or infiltrates porous rock layers to recharge groundwater aquifers that slowly sustain springs, wetlands, and dry-season streams.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="quiz-section" aria-labelledby="quiz-heading">
-        <div class="quiz-header">
-          <div>
-            <h2 id="quiz-heading" class="section-heading">Knowledge Check</h2>
-            <p class="section-sub">Test your understanding with instant feedback.</p>
-          </div>
-          <span id="quiz-status" class="quiz-status" aria-live="polite">0 / 3 answered</span>
-        </div>
-
-        <div id="quiz-list" class="quiz-list"></div>
-
-        <div class="quiz-footer">
-          <p id="quiz-score" class="quiz-score" aria-live="polite">Answer all 3 questions to record module progress.</p>
-          <button id="quiz-retry" class="ctrl-btn" type="button">Reset quiz</button>
-        </div>
-      </section>
-
-      <nav class="module-pager" aria-label="Adjacent science modules">
-        <a class="pager-link" href="./solar-system.html">
-          <span class="pager-dir">&larr; Previous Module (01)</span>
-          <span class="pager-title">Solar System</span>
-        </a>
-        <a class="pager-link pager-link--next" href="./photosynthesis.html">
-          <span class="pager-dir">Next Module (03) &rarr;</span>
-          <span class="pager-title">Photosynthesis</span>
-        </a>
-      </nav>
-    </main>
-
-    <footer>
-      <div class="footer-inner">
-        <span>&copy; 2026 ScienceXplor &middot; Visual Science Exploration Platform</span>
-        <div class="footer-links">
-          <a href="../index.html#topics">All Modules</a>
-          <a href="../index.html#about">About</a>
-          <a href="#main-content">Back to top &uarr;</a>
-        </div>
-      </div>
-    </footer>
+  <div id="loader-overlay" class="loader-overlay" role="status" aria-live="polite">
+    <div class="loader-ring" aria-hidden="true"></div>
+    <p class="loader-title">Launching Water Cycle Lab</p>
+    <p id="loader-sub" class="loader-sub">Loading CC BY 4.0 3D watershed models…</p>
   </div>
 
-  <script src="../assets/js/topics-data.js" defer></script>
-  <script src="../assets/js/topic-page.js" defer></script>
+  <!-- 3D Floating Cutaway Diorama -->
+  <div id="scene-3d-wrap" class="scene-3d-wrap">
+    <div id="water-canvas" class="water-canvas" role="img" aria-label="Interactive 3D cutaway water cycle diorama showing the Sun on the upper left warming the ocean, rising vapor forming clouds, rain and snow falling on mountains, a river flowing to the sea, and underground groundwater returning to the ocean"></div>
+    <div id="labels-layer" class="labels-layer" aria-label="Interactive water cycle stage markers"></div>
+  </div>
+
+  <!-- 2D Interactive Animated Cross-Section -->
+  <div id="scene-2d" class="scene-2d" hidden aria-label="Interactive animated 2D water cycle cross-section diagram"></div>
+
+  <!-- Top Navigation Chrome -->
+  <header class="hud-topbar">
+    <div class="brand-group">
+      <a class="back-link" href="../index.html#topics">&larr; ScienceXplor</a>
+      <h1 class="brand-title">Water Cycle <span>2D + 3D</span></h1>
+    </div>
+
+    <div class="view-switch" role="group" aria-label="View mode">
+      <button id="view-3d-btn" class="view-btn is-active" type="button" aria-pressed="true">3D Diorama</button>
+      <button id="view-2d-btn" class="view-btn" type="button" aria-pressed="false">2D Diagram</button>
+    </div>
+
+    <nav class="hud-nav" aria-label="Water Cycle sections">
+      <button class="nav-btn" type="button" data-nav="stages">Stages</button>
+      <button class="nav-btn" type="button" data-nav="molecules">Molecules</button>
+      <button class="nav-btn" type="button" data-nav="facts">Facts</button>
+      <button class="nav-btn" type="button" data-nav="compare">Compare</button>
+      <button class="nav-btn" type="button" data-nav="glossary">Glossary</button>
+      <button class="nav-btn" type="button" data-nav="quiz">Quiz</button>
+      <button class="nav-btn" type="button" data-nav="credits">Credits</button>
+    </nav>
+  </header>
+
+  <div id="fallback-banner" class="fallback-banner" role="alert" hidden></div>
+  <div class="scale-pill">Drag to orbit &middot; Scroll to zoom &middot; Not to physical scale</div>
+
+  <!-- Stage Inspector Slide-In Panel -->
+  <aside id="stage-inspector" class="stage-inspector" aria-label="Selected water cycle stage details" hidden></aside>
+
+  <!-- Guided Learning Tour Card -->
+  <section id="tour-card" class="tour-card" aria-label="Guided water cycle tour" aria-live="polite" hidden>
+    <div class="tour-head">
+      <span id="tour-step-label" class="tour-step">Step 1 / 10</span>
+      <button id="tour-exit-btn" class="icon-btn" type="button" aria-label="Exit guided tour">&times;</button>
+    </div>
+    <h2 id="tour-title" class="tour-title">Sun Heats Ocean Water</h2>
+    <p id="tour-caption" class="tour-caption">Golden sunlight warms the ocean surface to start the cycle.</p>
+    <div class="tour-actions">
+      <button id="tour-prev-btn" class="dock-btn" type="button">&larr; Prev</button>
+      <button id="tour-pause-btn" class="dock-btn" type="button">Pause</button>
+      <button id="tour-next-btn" class="dock-btn" type="button">Next &rarr;</button>
+    </div>
+  </section>
+
+  <!-- Weather Controls Popover -->
+  <section id="weather-panel" class="weather-panel" aria-label="Environmental parameters" hidden>
+    <div class="slider-row">
+      <label for="temp-slider">Sun’s Heat</label>
+      <input id="temp-slider" type="range" min="10" max="45" step="1" value="28" />
+      <span id="temp-val" class="slider-val">28 &deg;C</span>
+    </div>
+    <div class="slider-row">
+      <label for="hum-slider">Humidity</label>
+      <input id="hum-slider" type="range" min="20" max="95" step="1" value="68" />
+      <span id="hum-val" class="slider-val">68%</span>
+    </div>
+    <div class="slider-row">
+      <label for="wind-slider">Wind Speed</label>
+      <input id="wind-slider" type="range" min="0" max="12" step="0.5" value="4.5" />
+      <span id="wind-val" class="slider-val">4.5 m/s</span>
+    </div>
+  </section>
+
+  <!-- Bottom Stage Rail + Control Dock -->
+  <footer class="hud-bottom">
+    <div id="stage-rail" class="stage-rail" role="group" aria-label="Water cycle stages"></div>
+    <div class="control-dock" role="toolbar" aria-label="Simulation controls">
+      <button id="play-pause-btn" class="dock-btn" type="button" aria-pressed="false">&#9208; Pause</button>
+      <select id="speed-select" class="speed-select" aria-label="Simulation speed">
+        <option value="0.5">0.5&times;</option>
+        <option value="1" selected>1&times;</option>
+        <option value="1.75">1.75&times;</option>
+        <option value="2.5">2.5&times;</option>
+      </select>
+      <span class="dock-sep" aria-hidden="true"></span>
+      <button id="tour-btn" class="dock-btn" type="button" aria-pressed="false">Guided Tour</button>
+      <button id="toggle-labels" class="dock-btn is-active" type="button" aria-pressed="true">Labels</button>
+      <button id="toggle-rays" class="dock-btn is-active" type="button" aria-pressed="true">Sun Rays</button>
+      <button id="toggle-arrows" class="dock-btn is-active" type="button" aria-pressed="true">Arrows</button>
+      <button id="toggle-weather" class="dock-btn" type="button" aria-expanded="false" aria-controls="weather-panel">Climate</button>
+      <span class="dock-sep" aria-hidden="true"></span>
+      <button id="zoom-in-btn" class="dock-btn" type="button" aria-label="Zoom in">+</button>
+      <button id="zoom-out-btn" class="dock-btn" type="button" aria-label="Zoom out">&minus;</button>
+      <button id="reset-btn" class="dock-btn" type="button">Reset</button>
+    </div>
+  </footer>
+
+  <!-- Modal Dialog (Stages, Molecules, Facts, Compare, Glossary, Quiz, Credits) -->
+  <div id="modal-overlay" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-dialog">
+      <header class="modal-header">
+        <h2 id="modal-title" class="modal-title">Details</h2>
+        <button id="modal-close" class="icon-btn" type="button" aria-label="Close modal">&times;</button>
+      </header>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script type="module" src="../assets/water-cycle/js/ui/app.js"></script>
 </body>
 </html>
