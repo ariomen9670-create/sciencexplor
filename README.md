@@ -2,6 +2,28 @@
 
 ScienceXplor is an interactive, responsive visual science exploration platform covering **10 foundational modules** across **Space & Physics** and **Earth & Life**. Built with pure HTML5, CSS3, and vanilla JavaScript, it requires no build step or runtime dependencies.
 
+### [🌐 Visit Live Site](https://ariomen9670-create.github.io/sciencexplor/)
+
+[![Live Demo](https://img.shields.io/badge/LIVE%20DEMO-VISIT%20SITE-2ea44f?style=for-the-badge&logo=githubpages&logoColor=white)](https://ariomen9670-create.github.io/sciencexplor/)
+
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6%20Modules-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![Three.js](https://img.shields.io/badge/Three.js-0.172.0-000000?style=flat-square&logo=three.js&logoColor=white)
+
+## Table of Contents
+
+- [Features](#features)
+- [Modules Included](#modules-included)
+- [Project Structure](#project-structure)
+- [Technologies Used](#technologies-used)
+- [Assets & Attribution](#assets--attribution)
+- [Getting Started](#getting-started)
+- [Verification](#verification)
+- [Contributing](#contributing)
+- [License](#license)
+- [Author](#author)
+
 ## Features
 
 - **Curved Orbital Topic Carousel** — Prominent, full-bleed subject-matched cards with smooth inertia dragging, perspective `clip-path` geometry, hover pause, Prev/Next single-pointer controls, and keyboard Arrow-key navigation.
@@ -110,3 +132,19 @@ npm run test:water
 npm run test:photo
 npm run test:physics
 ```
+
+## Contributing
+
+1. Fork the repository and create a feature branch (`git checkout -b feature/your-module`).
+2. Follow the existing strict CSP (`script-src 'self'`) and safe DOM rendering patterns (`textContent`).
+3. Add or update attribution entries in each lab's `CREDITS.md` for any third-party media assets.
+4. Run `npm test` (and the relevant Playwright suite if applicable) before opening a pull request.
+
+## License
+
+`package.json` declares `"license": "MIT"`, though no standalone `LICENSE` file is currently present in the repository root. Third-party models, textures, diagrams, and Three.js (`0.172.0`, MIT) remain governed by their respective licenses listed in each interactive lab's `CREDITS.md`.
+
+## Author
+
+**Lalit Kumar** — [@ariomen9670-create](https://github.com/ariomen9670-create)
+
