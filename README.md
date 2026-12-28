@@ -1,14 +1,15 @@
 # ScienceXplor
 
-[![Visit Live Site](https://img.shields.io/badge/Live%20Site-GitHub%20Pages-2ea44f?style=flat-square&logo=github)](https://ariomen9670-create.github.io/sciencexplor/)
+ScienceXplor is an interactive, responsive visual science exploration platform covering **10 foundational modules** across **Space & Physics** and **Earth & Life**. Built with pure HTML5, CSS3, and vanilla JavaScript, it requires no build step or runtime dependencies.
+
+### [🌐 Visit Live Site](https://ariomen9670-create.github.io/sciencexplor/)
+
+[![Live Demo](https://img.shields.io/badge/LIVE%20DEMO-VISIT%20SITE-2ea44f?style=for-the-badge&logo=githubpages&logoColor=white)](https://ariomen9670-create.github.io/sciencexplor/)
+
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES6%20Modules-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
 ![Three.js](https://img.shields.io/badge/Three.js-0.172.0-000000?style=flat-square&logo=three.js&logoColor=white)
-
-ScienceXplor is an interactive, responsive visual science exploration platform covering **10 foundational modules** across **Space & Physics** and **Earth & Life**. Built with pure HTML5, CSS3, and vanilla JavaScript, it requires no build step or runtime dependencies.
-
-**Visit Site:** [https://ariomen9670-create.github.io/sciencexplor/](https://ariomen9670-create.github.io/sciencexplor/)
 
 ## Table of Contents
 
